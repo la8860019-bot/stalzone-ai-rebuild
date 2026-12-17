@@ -1,0 +1,1312 @@
+{
+  "version": 2,
+  "language": "ru",
+  "status": "expanded_artifact_catalog",
+  "entries": [
+    {
+      "id": "map",
+      "title": "Как работает карта STALZONE AI",
+      "keywords": [
+        "карта",
+        "метка",
+        "точка",
+        "координаты",
+        "маршрут",
+        "наблюдение"
+      ],
+      "text": "Карта Северной Зоны содержит пользовательские наблюдения. Они хранятся в браузере и экспортируются в JSON. Координаты x и y обозначают относительное положение на изображении, а не игровые координаты. Прямые линии маршрута не являются проверенной дорожной навигацией.",
+      "source": "https://github.com/la8860019-bot/stalzone-ai-rebuild",
+      "source_type": "project_documentation"
+    },
+    {
+      "id": "observations",
+      "title": "Оценка наблюдений",
+      "keywords": [
+        "спавн",
+        "шанс",
+        "таймер",
+        "вероятность",
+        "гарантия",
+        "статистика"
+      ],
+      "text": "Пользовательские отметки не подтверждают гарантированное появление предметов. Для оценки закономерностей необходимы повторные наблюдения с условиями поиска, включая случаи, когда ничего не найдено. Помощник не видит игровые серверы в реальном времени.",
+      "source": "https://github.com/la8860019-bot/stalzone-ai-rebuild",
+      "source_type": "project_methodology"
+    },
+    {
+      "id": "artifact_classes",
+      "title": "Классы артефактов",
+      "keywords": [
+        "артефакт",
+        "виды",
+        "класс",
+        "категории"
+      ],
+      "text": "В каталоге сообщества выделены термические, гравитационные, электрофизические и биохимические артефакты, а также категория «Другие».",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_catalog_overview",
+      "title": "Каталог артефактов STALZONE",
+      "keywords": [
+        "артефакт",
+        "артефакты",
+        "каталог",
+        "список",
+        "виды",
+        "классы"
+      ],
+      "text": "В текущем каталоге сообщества перечислены 104 артефакта или позиции. Классы: Термические: 21; Электрофизические: 16; Гравитационные: 24; Биохимические: 16; Другие: 27. Для подробных свойств ищи запись конкретного артефакта. Каталог не является доказательством спавна в Северной Зоне.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "morozec",
+      "title": "Морозец",
+      "keywords": [
+        "морозец",
+        "холод",
+        "живучесть",
+        "скорость",
+        "термический"
+      ],
+      "text": "Термический артефакт. В карточке перечислены прибавки к живучести, скорости передвижения и бега, а также параметры температуры, холода и горения. Карточка не устанавливает конкретные точки спавна на нашей карте.",
+      "source": "https://stalzone.wiki/items/artefacts/ljn2",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "pumpkin",
+      "title": "Тыква",
+      "keywords": [
+        "тыква",
+        "гравитационный",
+        "вес",
+        "выносливость",
+        "радиация"
+      ],
+      "text": "Гравитационный артефакт. Карточка указывает увеличение переносимого веса и восстановления выносливости, а также снижение радиации. В игровом описании упоминаются гравитационные аномалии Дикого Севера; это не подтверждает конкретные места спавна на нашей карте.",
+      "source": "https://stalzone.wiki/items/artefacts/qokj",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "transformer",
+      "title": "Трансформатор",
+      "keywords": [
+        "трансформатор",
+        "электрофизический",
+        "вес",
+        "выносливость",
+        "пси"
+      ],
+      "text": "Электрофизический артефакт. Среди характеристик указаны прибавки к выносливости и переносимому весу, снижение биологического заражения и пси-излучения, а также изменение реакции на электричество.",
+      "source": "https://stalzone.wiki/items/artefacts/qo06",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "equipment",
+      "title": "Снаряжение и предметы",
+      "keywords": [
+        "оружие",
+        "броня",
+        "контейнер",
+        "рюкзак",
+        "обвес",
+        "предметы",
+        "устройства"
+      ],
+      "text": "В справочнике Stalzone helper предусмотрены категории оружия, брони, артефактов, обвесов, устройств, контейнеров, рюкзаков, расходников и модулей оружия. Это неофициальный справочник; точные характеристики следует сверять с конкретной карточкой.",
+      "source": "https://stalzone.world/Items",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "builds",
+      "title": "Сборки и расчёты",
+      "keywords": [
+        "сборка",
+        "бартер",
+        "заточка",
+        "ттк",
+        "ttk",
+        "модули",
+        "сравнение"
+      ],
+      "text": "STALZONE WIKI предоставляет инструменты для сравнения сборок и предметов, расчёта бартера, улучшения снаряжения и артефактов, модулей и времени до убийства. Без параметров конкретной сборки точный расчёт не выполняется.",
+      "source": "https://stalzone.wiki/",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "quests",
+      "title": "Задания и руководства",
+      "keywords": [
+        "квест",
+        "задание",
+        "прохождение",
+        "гайд",
+        "руководство"
+      ],
+      "text": "В разделе руководств сообщества опубликованы прохождения заданий, в том числе «Морок и морока», «Скрытое сокровище» и «Работа на ученых». Для пошагового ответа необходимо получить содержание соответствующего руководства; эта начальная база его не содержит.",
+      "source": "https://stalzone.wiki/blog",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_002",
+      "title": "Шишка",
+      "keywords": [
+        "Шишка",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Шишка» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_003",
+      "title": "Магма",
+      "keywords": [
+        "Магма",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Магма» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_004",
+      "title": "Волчьи слезы",
+      "keywords": [
+        "Волчьи слезы",
+        "Волчьи",
+        "слезы",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Волчьи слезы» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_005",
+      "title": "Каблук",
+      "keywords": [
+        "Каблук",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Каблук» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_006",
+      "title": "Пиявка",
+      "keywords": [
+        "Пиявка",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Пиявка» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_007",
+      "title": "Жар-птица",
+      "keywords": [
+        "Жар-птица",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Жар-птица» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_008",
+      "title": "Радиатор",
+      "keywords": [
+        "Радиатор",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Радиатор» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_009",
+      "title": "Гребешок",
+      "keywords": [
+        "Гребешок",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Гребешок» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_010",
+      "title": "Иней",
+      "keywords": [
+        "Иней",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Иней» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_011",
+      "title": "Глаз бури",
+      "keywords": [
+        "Глаз бури",
+        "Глаз",
+        "бури",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Глаз бури» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_012",
+      "title": "Корка",
+      "keywords": [
+        "Корка",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Корка» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_013",
+      "title": "Вихрь",
+      "keywords": [
+        "Вихрь",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Вихрь» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_014",
+      "title": "Солнце",
+      "keywords": [
+        "Солнце",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Солнце» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_015",
+      "title": "Ветка Калины",
+      "keywords": [
+        "Ветка Калины",
+        "Ветка",
+        "Калины",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Ветка Калины» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_016",
+      "title": "Фаренгейт",
+      "keywords": [
+        "Фаренгейт",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Фаренгейт» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_017",
+      "title": "Красный кристалл",
+      "keywords": [
+        "Красный кристалл",
+        "Красный",
+        "кристалл",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Красный кристалл» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_018",
+      "title": "Огонек",
+      "keywords": [
+        "Огонек",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Огонек» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_019",
+      "title": "Опал",
+      "keywords": [
+        "Опал",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Опал» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_020",
+      "title": "Хрусталь",
+      "keywords": [
+        "Хрусталь",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Хрусталь» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_021",
+      "title": "Куриный бог",
+      "keywords": [
+        "Куриный бог",
+        "Куриный",
+        "бог",
+        "Термические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Куриный бог» отнесён к классу «Термические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_023",
+      "title": "Катушка",
+      "keywords": [
+        "Катушка",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Катушка» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_024",
+      "title": "Спираль",
+      "keywords": [
+        "Спираль",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Спираль» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_025",
+      "title": "Гелий",
+      "keywords": [
+        "Гелий",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Гелий» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_026",
+      "title": "Ледяной ежик",
+      "keywords": [
+        "Ледяной ежик",
+        "Ледяной",
+        "ежик",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Ледяной ежик» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_027",
+      "title": "Призма",
+      "keywords": [
+        "Призма",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Призма» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_028",
+      "title": "Гиря",
+      "keywords": [
+        "Гиря",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Гиря» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_029",
+      "title": "Трещотка",
+      "keywords": [
+        "Трещотка",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Трещотка» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_030",
+      "title": "Осколок",
+      "keywords": [
+        "Осколок",
+        "Электрофизические",
+        "живучесть",
+        "регенерация",
+        "лечение",
+        "биологическое заражение"
+      ],
+      "text": "Электрофизический артефакт. Карточка справочника указывает доступность во всех регионах. Диапазоны характеристик, показанные в карточке: живучесть +1,62–1,9%; регенерация здоровья +0,6–0,7%; эффективность лечения +5,87–6,9%; биологическое заражение +42,5–50. Дополнительные параметры: живучесть +0,595–0,7%; восстановление выносливости +2,72–3,2%; эффективность лечения +1,955–2,3%. Эти диапазоны не следует считать значениями любого экземпляра. Конкретные точки и время спавна не подтверждены.",
+      "source": "https://stalzone.wiki/items/artefacts/5rwq",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_031",
+      "title": "Атом",
+      "keywords": [
+        "Атом",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Атом» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_032",
+      "title": "Призрачный кристалл",
+      "keywords": [
+        "Призрачный кристалл",
+        "Призрачный",
+        "кристалл",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Призрачный кристалл» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_033",
+      "title": "Дезинтегратор",
+      "keywords": [
+        "Дезинтегратор",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Дезинтегратор» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_034",
+      "title": "Комета",
+      "keywords": [
+        "Комета",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Комета» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_035",
+      "title": "Лампочка Ильича",
+      "keywords": [
+        "Лампочка Ильича",
+        "Лампочка",
+        "Ильича",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Лампочка Ильича» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_036",
+      "title": "Зеркало",
+      "keywords": [
+        "Зеркало",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Зеркало» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_037",
+      "title": "Батарейка",
+      "keywords": [
+        "Батарейка",
+        "Электрофизические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Батарейка» отнесён к классу «Электрофизические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_038",
+      "title": "Статик",
+      "keywords": [
+        "Статик",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Статик» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_040",
+      "title": "Прима",
+      "keywords": [
+        "Прима",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Прима» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_041",
+      "title": "Темный кристалл",
+      "keywords": [
+        "Темный кристалл",
+        "Темный",
+        "кристалл",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Темный кристалл» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_042",
+      "title": "Проклятая роза",
+      "keywords": [
+        "Проклятая роза",
+        "Проклятая",
+        "роза",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Проклятая роза» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_043",
+      "title": "Криоген",
+      "keywords": [
+        "Криоген",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Криоген» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_044",
+      "title": "Многогранник",
+      "keywords": [
+        "Многогранник",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Многогранник» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_045",
+      "title": "Вехотка",
+      "keywords": [
+        "Вехотка",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Вехотка» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_046",
+      "title": "Белая роза",
+      "keywords": [
+        "Белая роза",
+        "Белая",
+        "роза",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Белая роза» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_047",
+      "title": "Остов",
+      "keywords": [
+        "Остов",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Остов» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_048",
+      "title": "Роза",
+      "keywords": [
+        "Роза",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Роза» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_049",
+      "title": "Браслет",
+      "keywords": [
+        "Браслет",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Браслет» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_050",
+      "title": "Болотный гнилец",
+      "keywords": [
+        "Болотный гнилец",
+        "Болотный",
+        "гнилец",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Болотный гнилец» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_051",
+      "title": "Плод",
+      "keywords": [
+        "Плод",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Плод» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_052",
+      "title": "Сало",
+      "keywords": [
+        "Сало",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Сало» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_053",
+      "title": "Протоцибуля",
+      "keywords": [
+        "Протоцибуля",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Протоцибуля» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_054",
+      "title": "Янтарник",
+      "keywords": [
+        "Янтарник",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Янтарник» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_055",
+      "title": "Сердце",
+      "keywords": [
+        "Сердце",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Сердце» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_056",
+      "title": "Золотистая Прима",
+      "keywords": [
+        "Золотистая Прима",
+        "Золотистая",
+        "Прима",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Золотистая Прима» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_057",
+      "title": "Ягодка",
+      "keywords": [
+        "Ягодка",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Ягодка» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_058",
+      "title": "Креветка",
+      "keywords": [
+        "Креветка",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Креветка» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_059",
+      "title": "Жильник",
+      "keywords": [
+        "Жильник",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Жильник» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_060",
+      "title": "Гантель",
+      "keywords": [
+        "Гантель",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Гантель» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_061",
+      "title": "Цибуля",
+      "keywords": [
+        "Цибуля",
+        "Гравитационные"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Цибуля» отнесён к классу «Гравитационные». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_062",
+      "title": "Скорлупа",
+      "keywords": [
+        "Скорлупа",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Скорлупа» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_063",
+      "title": "Виток",
+      "keywords": [
+        "Виток",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Виток» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_064",
+      "title": "Ершик",
+      "keywords": [
+        "Ершик",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Ершик» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_065",
+      "title": "Кислотный кристалл",
+      "keywords": [
+        "Кислотный кристалл",
+        "Кислотный",
+        "кристалл",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Кислотный кристалл» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_066",
+      "title": "Стальной Ежик",
+      "keywords": [
+        "Стальной Ежик",
+        "Стальной",
+        "Ежик",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Стальной Ежик» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_067",
+      "title": "Репях",
+      "keywords": [
+        "Репях",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Репях» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_068",
+      "title": "Юла",
+      "keywords": [
+        "Юла",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Юла» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_069",
+      "title": "Ряска",
+      "keywords": [
+        "Ряска",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Ряска» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_070",
+      "title": "Жвачка",
+      "keywords": [
+        "Жвачка",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Жвачка» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_071",
+      "title": "Чернильница",
+      "keywords": [
+        "Чернильница",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Чернильница» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_072",
+      "title": "Ежик",
+      "keywords": [
+        "Ежик",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Ежик» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_073",
+      "title": "Улитка",
+      "keywords": [
+        "Улитка",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Улитка» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_074",
+      "title": "Липкий репях",
+      "keywords": [
+        "Липкий репях",
+        "Липкий",
+        "репях",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Липкий репях» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_075",
+      "title": "Флегма",
+      "keywords": [
+        "Флегма",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Флегма» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_076",
+      "title": "Кисель",
+      "keywords": [
+        "Кисель",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Кисель» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_077",
+      "title": "Змеиный глаз",
+      "keywords": [
+        "Змеиный глаз",
+        "Змеиный",
+        "глаз",
+        "Биохимические"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Змеиный глаз» отнесён к классу «Биохимические». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_078",
+      "title": "Желе",
+      "keywords": [
+        "Желе",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Желе» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_079",
+      "title": "Чертов еж",
+      "keywords": [
+        "Чертов еж",
+        "Чертов",
+        "еж",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Чертов еж» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_080",
+      "title": "Всполох",
+      "keywords": [
+        "Всполох",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Всполох» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_081",
+      "title": "Петля",
+      "keywords": [
+        "Петля",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Петля» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_082",
+      "title": "Звено",
+      "keywords": [
+        "Звено",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Звено» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_083",
+      "title": "Жабры",
+      "keywords": [
+        "Жабры",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Жабры» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_084",
+      "title": "Силки",
+      "keywords": [
+        "Силки",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Силки» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_085",
+      "title": "Смольник",
+      "keywords": [
+        "Смольник",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Смольник» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_086",
+      "title": "Нервяк",
+      "keywords": [
+        "Нервяк",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Нервяк» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_087",
+      "title": "Харя",
+      "keywords": [
+        "Харя",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Харя» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_088",
+      "title": "Полено",
+      "keywords": [
+        "Полено",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Полено» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_089",
+      "title": "Личинка",
+      "keywords": [
+        "Личинка",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Личинка» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_090",
+      "title": "Рубик",
+      "keywords": [
+        "Рубик",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Рубик» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_091",
+      "title": "Обруч",
+      "keywords": [
+        "Обруч",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Обруч» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_092",
+      "title": "Канифоль",
+      "keywords": [
+        "Канифоль",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Канифоль» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_093",
+      "title": "Висмут",
+      "keywords": [
+        "Висмут",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Висмут» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_094",
+      "title": "Смалец",
+      "keywords": [
+        "Смалец",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Смалец» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_095",
+      "title": "Сетчатка",
+      "keywords": [
+        "Сетчатка",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Сетчатка» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_096",
+      "title": "Изюм",
+      "keywords": [
+        "Изюм",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Изюм» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_097",
+      "title": "Темная калина",
+      "keywords": [
+        "Темная калина",
+        "Темная",
+        "калина",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Темная калина» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_098",
+      "title": "Кристалл Изнанки",
+      "keywords": [
+        "Кристалл Изнанки",
+        "Кристалл",
+        "Изнанки",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Кристалл Изнанки» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_099",
+      "title": "Бубльгум",
+      "keywords": [
+        "Бубльгум",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Бубльгум» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_100",
+      "title": "Ключик",
+      "keywords": [
+        "Ключик",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Ключик» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_101",
+      "title": "Черная дыра",
+      "keywords": [
+        "Черная дыра",
+        "Черная",
+        "дыра",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Черная дыра» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_102",
+      "title": "Роза Изнанки",
+      "keywords": [
+        "Роза Изнанки",
+        "Роза",
+        "Изнанки",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Роза Изнанки» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_103",
+      "title": "Яйцо",
+      "keywords": [
+        "Яйцо",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Яйцо» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    },
+    {
+      "id": "artifact_104",
+      "title": "Регалий",
+      "keywords": [
+        "Регалий",
+        "Другие"
+      ],
+      "text": "В каталоге STALZONE WIKI артефакт «Регалий» отнесён к классу «Другие». Точные свойства и места появления в этой записи не установлены.",
+      "source": "https://stalzone.wiki/items/artefacts",
+      "source_type": "community_reference"
+    }
+  ]
+}
