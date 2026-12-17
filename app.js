@@ -83,7 +83,7 @@
     $('observation-count').textContent=observations.length;const ac=$('analytics-count');if(ac)ac.textContent=observations.length;\n    const ac=$('analytics-count');if(ac)ac.textContent=observations.length;
     $('delete-selected').disabled=!selectedId||!observations.some(o=>o.id===selectedId);
     const list=$('observation-list');list.innerHTML='';
-    const filtered=observations.filter(o=>layerState[o.category]&&(!q||`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q));
+    const filtered=observations.filter(o=>layerState[o.category]&&(!q||`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q)));
     if(!filtered.length)list.innerHTML='<div class="empty-state">Пока нет подходящих наблюдений.</div>';
     filtered.slice().reverse().forEach(o=>{
       const card=document.createElement('article');card.className='observation-card';
