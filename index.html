@@ -27,6 +27,22 @@
       <label class="layer-row"><span class="layer-symbol orange">＋</span><span>Другое</span><input type="checkbox" data-layer="other" checked><i></i></label>
     </div>
     <div class="side-separator"></div>
+    <div class="panel-heading wiki-heading"><span>ДАННЫЕ STALZONE WIKI</span><span class="chevron">⌄</span></div>
+    <div class="wiki-layer-list">
+      <label class="layer-row"><span class="layer-symbol grey">▣</span><span>Тайники и сейфы <small>347*</small></span><input type="checkbox" data-wiki-layer="stash" checked><i></i></label>
+      <label class="layer-row"><span class="layer-symbol orange">◈</span><span>События <small>187*</small></span><input type="checkbox" data-wiki-layer="event" checked><i></i></label>
+      <label class="layer-row"><span class="layer-symbol purple">♜</span><span>Логова мутантов <small>173*</small></span><input type="checkbox" data-wiki-layer="mutant" checked><i></i></label>
+      <label class="layer-row"><span class="layer-symbol green">⌂</span><span>Лагеря и заставы <small>153*</small></span><input type="checkbox" data-wiki-layer="camp" checked><i></i></label>
+      <label class="layer-row"><span class="layer-symbol yellow">☢</span><span>Аномалии <small>137*</small></span><input type="checkbox" data-wiki-layer="wikiAnomaly" checked><i></i></label>
+      <label class="layer-row"><span class="layer-symbol grey">⌖</span><span>Укрытия от выброса <small>30*</small></span><input type="checkbox" data-wiki-layer="shelter" checked><i></i></label>
+      <label class="layer-row"><span class="layer-symbol orange">⦿</span><span>Зоны заражения / прикопы <small>144*</small></span><input type="checkbox" data-wiki-layer="contamination" checked><i></i></label>
+    </div>
+    <div class="wiki-import">
+      <button id="import-wiki-data" class="upload-control">＋ ИМПОРТ ДАННЫХ КАРТЫ (JSON)</button>
+      <input id="wiki-data-file" type="file" accept=".json,application/json" hidden>
+      <p id="wiki-data-status" class="side-hint">Объекты пока не загружены. *Количество из предварительного каталога, не подтверждённая выгрузка координат.</p>
+    </div>
+    <div class="side-separator"></div>
     <button id="upload-map" class="upload-control">＋ ЗАГРУЗИТЬ СВОЮ КАРТУ</button><input id="map-file" type="file" accept="image/*" hidden>
     <div class="mini-map" id="mini-map" title="Нажми, чтобы переместить обзор карты"><img id="mini-map-image" src="./north-zone.webp" alt=""><div class="mini-frame"></div></div>
     <p class="side-hint">Перетаскивай карту мышью. Колесо — масштаб. Границы перемещения ограничены изображением.</p>
