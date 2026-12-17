@@ -3,7 +3,7 @@
   const stage = $('map-stage'), world = $('map-world'), img = $('zone-map'), markersEl = $('markers');
   const STORAGE = 'stalzone-map-observations-v1';
   let observations = safeLoad(), scale = 1, x = 0, y = 0, drag = null, pendingPoint = null, selectedId = null, routeIds = [], addingObservation = false, customMapUrl = null;
-  let history = [];
+  let history = [];\n  const layerState = {artifact:true, anomaly:true, location:true, other:true};
   function safeLoad(){ try { const v=JSON.parse(localStorage.getItem(STORAGE)||'[]'); return Array.isArray(v)?v:[]; } catch { return []; } }
   function persist(){ localStorage.setItem(STORAGE, JSON.stringify(observations)); render(); }
   function clampPosition(){
@@ -14,15 +14,15 @@
   }
   function transform(){clampPosition();world.style.transform=`translate(${x}px,${y}px) scale(${scale})`;$('zoom-value').textContent=Math.round(scale*100)+'%';}
   function fit(){if(!img.naturalWidth)return;const s=Math.min(stage.clientWidth/img.naturalWidth,stage.clientHeight/img.naturalHeight);scale=s;x=(stage.clientWidth-img.naturalWidth*s)/2;y=(stage.clientHeight-img.naturalHeight*s)/2;transform();}
-  img.addEventListener('load',()=>{$('map-empty').hidden=true;fit();});
+  img.addEventListener('load',()=>{$('map-empty').hidden=true;fit();$('mini-map-image').src=img.src;});
   img.addEventListener('error',()=>{$('map-empty').textContent='Не удалось загрузить карту. Выберите другое изображение.';$('map-empty').hidden=false;});
   if(img.complete&&img.naturalWidth){$('map-empty').hidden=true;fit();}
   const DB_NAME='stalzone-map-storage',DB_STORE='maps';
   function mapDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(DB_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
   async function saveCustomMap(blob){const db=await mapDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(blob,'custom-map');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}
-  async function restoreCustomMap(){try{const db=await mapDB();const blob=await new Promise((resolve,reject)=>{const req=db.transaction(DB_STORE).objectStore(DB_STORE).get('custom-map');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();if(blob){customMapUrl=URL.createObjectURL(blob);img.src=customMapUrl;}}catch(err){console.warn('Не удалось восстановить пользовательскую карту',err);}}
+  async function restoreCustomMap(){try{const db=await mapDB();const blob=await new Promise((resolve,reject)=>{const req=db.transaction(DB_STORE).objectStore(DB_STORE).get('custom-map');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();if(blob){customMapUrl=URL.createObjectURL(blob);img.src=customMapUrl;$('mini-map-image').src=customMapUrl;$('map-title').textContent='Пользовательская карта';}}catch(err){console.warn('Не удалось восстановить пользовательскую карту',err);}}
   $('upload-map').onclick=()=>$('map-file').click();
-  $('map-file').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Выберите файл изображения.');e.target.value='';return;}if(file.size>25*1024*1024){alert('Размер карты не должен превышать 25 МБ.');e.target.value='';return;}try{const testUrl=URL.createObjectURL(file);const probe=new Image();probe.onload=async()=>{try{await saveCustomMap(file);if(customMapUrl)URL.revokeObjectURL(customMapUrl);customMapUrl=testUrl;img.src=customMapUrl;addingObservation=false;$('coord-readout').textContent='Загружена пользовательская карта';}catch(err){URL.revokeObjectURL(testUrl);alert('Не удалось сохранить карту в браузере.');}};probe.onerror=()=>{URL.revokeObjectURL(testUrl);alert('Не удалось прочитать это изображение.');};probe.src=testUrl;}catch(err){alert('Не удалось загрузить карту.');}e.target.value='';});
+  $('map-file').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Выберите файл изображения.');e.target.value='';return;}if(file.size>25*1024*1024){alert('Размер карты не должен превышать 25 МБ.');e.target.value='';return;}try{const testUrl=URL.createObjectURL(file);const probe=new Image();probe.onload=async()=>{try{await saveCustomMap(file);if(customMapUrl)URL.revokeObjectURL(customMapUrl);customMapUrl=testUrl;img.src=customMapUrl;$('mini-map-image').src=customMapUrl;$('map-title').textContent=file.name.replace(/\\.[^.]+$/,'').slice(0,30)||'Пользовательская карта';addingObservation=false;$('coord-readout').textContent='Загружена пользовательская карта';}catch(err){URL.revokeObjectURL(testUrl);alert('Не удалось сохранить карту в браузере.');}};probe.onerror=()=>{URL.revokeObjectURL(testUrl);alert('Не удалось прочитать это изображение.');};probe.src=testUrl;}catch(err){alert('Не удалось загрузить карту.');}e.target.value='';});
   restoreCustomMap();
   if('ResizeObserver'in window){new ResizeObserver(()=>{if(img.naturalWidth)transform();}).observe(stage);}
   function zoom(factor,cx=stage.clientWidth/2,cy=stage.clientHeight/2){const min=Math.min(stage.clientWidth/img.naturalWidth,stage.clientHeight/img.naturalHeight);const next=Math.max(min,Math.min(8,scale*factor));const k=next/scale;x=cx-(cx-x)*k;y=cy-(cy-y)*k;scale=next;transform();}
@@ -79,10 +79,10 @@
       const el=document.createElement('button');el.className='marker'+(o.id===selectedId?' selected':'');el.style.left=(o.x*100)+'%';el.style.top=(o.y*100)+'%';el.title=o.title;el.setAttribute('aria-label',o.title);
       el.onclick=e=>{e.stopPropagation();selectedId=o.id;render();};markersEl.append(el);
     });
-    $('observation-count').textContent=observations.length;
+    $('observation-count').textContent=observations.length;\n    const ac=$('analytics-count');if(ac)ac.textContent=observations.length;
     $('delete-selected').disabled=!selectedId||!observations.some(o=>o.id===selectedId);
     const list=$('observation-list');list.innerHTML='';
-    const filtered=observations.filter(o=>!q||`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q));
+    const filtered=observations.filter(o=>layerState[o.category]&&(!q||`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q));
     if(!filtered.length)list.innerHTML='<div class="empty-state">Пока нет подходящих наблюдений.</div>';
     filtered.slice().reverse().forEach(o=>{
       const card=document.createElement('article');card.className='observation-card';
