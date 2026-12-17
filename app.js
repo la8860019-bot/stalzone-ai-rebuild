@@ -13,9 +13,36 @@
   $('zoom-in').onclick=()=>zoom(1.25); $('zoom-out').onclick=()=>zoom(.8); $('fit-map').onclick=fit;
   $('fullscreen').onclick=()=>{if(!document.fullscreenElement)stage.requestFullscreen?.();else document.exitFullscreen?.();};
   stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoom(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top);},{passive:false});
-  stage.addEventListener('pointerdown',e=>{if(e.target.closest('.marker'))return;drag={sx:e.clientX,sy:e.clientY,x,y,moved:false};stage.setPointerCapture(e.pointerId);});
-  stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.hypot(dx,dy)>5)drag.moved=true;x=drag.x+dx;y=drag.y+dy;transform();const r=world.getBoundingClientRect();if(img.naturalWidth){const px=(e.clientX-r.left)/(img.naturalWidth*scale),py=(e.clientY-r.top)/(img.naturalHeight*scale);$('coord-readout').textContent=px>=0&&px<=1&&py>=0&&py<=1?`Координаты карты: ${Math.round(px*1000)/10}% / ${Math.round(py*1000)/10}%`:'Координаты: —';}});
-  stage.addEventListener('pointerup',e=>{if(!drag)return;const moved=drag.moved;drag=null;if(!moved&&addingObservation&&img.naturalWidth){const r=world.getBoundingClientRect(),px=(e.clientX-r.left)/(img.naturalWidth*scale),py=(e.clientY-r.top)/(img.naturalHeight*scale);if(px>=0&&px<=1&&py>=0&&py<=1){pendingPoint={x:px,y:py};addingObservation=false;stage.style.cursor='grab';$('picked-coord').textContent=`Позиция: ${Math.round(px*1000)/10}% / ${Math.round(py*1000)/10}%`;$('observation-dialog').showModal();}}});
+  function pointAt(clientX,clientY){const r=world.getBoundingClientRect();return {x:(clientX-r.left)/(img.naturalWidth*scale),y:(clientY-r.top)/(img.naturalHeight*scale)};}
+  function finishDrag(e,allowPick=true){
+    if(!drag)return;
+    const active=drag; drag=null;
+    try{if(stage.hasPointerCapture(active.pointerId))stage.releasePointerCapture(active.pointerId);}catch{}
+    if(allowPick&&!active.moved&&addingObservation&&img.naturalWidth){
+      const p=pointAt(e.clientX,e.clientY);
+      if(p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1){pendingPoint=p;addingObservation=false;stage.style.cursor='grab';$('picked-coord').textContent=`Позиция: ${Math.round(p.x*1000)/10}% / ${Math.round(p.y*1000)/10}%`;$('observation-dialog').showModal();}
+    }
+  }
+  stage.addEventListener('pointerdown',e=>{
+    if(e.button!==undefined&&e.button!==0)return;
+    if(e.target.closest('.marker'))return;
+    drag={pointerId:e.pointerId,sx:e.clientX,sy:e.clientY,x,y,moved:false};
+    try{stage.setPointerCapture(e.pointerId);}catch{}
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.pointerId)return;
+    const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+    if(Math.hypot(dx,dy)>5)drag.moved=true;
+    x=drag.x+dx;y=drag.y+dy;transform();
+    if(img.naturalWidth){const p=pointAt(e.clientX,e.clientY);$('coord-readout').textContent=p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1?`Координаты карты: ${Math.round(p.x*1000)/10}% / ${Math.round(p.y*1000)/10}%`:'Координаты: —';}
+  });
+  stage.addEventListener('pointerup',e=>finishDrag(e,true));
+  stage.addEventListener('pointercancel',e=>finishDrag(e,false));
+  stage.addEventListener('lostpointercapture',e=>{if(drag&&e.pointerId===drag.pointerId)finishDrag(e,false);});
+  window.addEventListener('pointerup',e=>finishDrag(e,true));
+  window.addEventListener('pointercancel',e=>finishDrag(e,false));
+  window.addEventListener('blur',()=>{if(drag)finishDrag({clientX:0,clientY:0},false);});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&drag)finishDrag({clientX:0,clientY:0},false);});
   function render(){markersEl.innerHTML='';const q=$('search-observations').value.toLowerCase();observations.forEach(o=>{if(q&&!`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q))return;const el=document.createElement('button');el.className='marker'+(o.id===selectedId?' selected':'');el.style.left=(o.x*100)+'%';el.style.top=(o.y*100)+'%';el.title=o.title;el.setAttribute('aria-label',o.title);el.onclick=e=>{e.stopPropagation();selectedId=o.id;render();};markersEl.append(el);});$('observation-count').textContent=observations.length;const list=$('observation-list');list.innerHTML='';const filtered=observations.filter(o=>!q||`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q));if(!filtered.length){list.innerHTML='<div class="empty-state">Пока нет подходящих наблюдений.</div>';}
     filtered.slice().reverse().forEach(o=>{const card=document.createElement('article');card.className='observation-card';const title=document.createElement('b');title.textContent=o.title;const meta=document.createElement('small');meta.textContent=`${categoryName(o.category)} · ${new Date(o.created).toLocaleString('ru-RU')}`;card.append(title,meta);if(o.note){const p=document.createElement('p');p.textContent=o.note;card.append(p);}card.onclick=()=>{selectedId=o.id;routeIds=[];render();const rect=stage.getBoundingClientRect();const wx=o.x*img.naturalWidth,wy=o.y*img.naturalHeight;x=stage.clientWidth/2-wx*scale;y=stage.clientHeight/2-wy*scale;transform();$('assistant-tab').hidden=false;$('data-tab').hidden=true;document.querySelector('[data-tab="assistant"]').classList.add('active');document.querySelector('[data-tab="data"]').classList.remove('active');};list.append(card);});drawRoute(); }
   function categoryName(c){return ({artifact:'Артефакт',anomaly:'Аномалия',location:'Ориентир',other:'Другое'})[c]||'Наблюдение';}
