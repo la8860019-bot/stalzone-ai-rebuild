@@ -75,11 +75,12 @@
   function render(){
     markersEl.innerHTML='';const q=$('search-observations').value.toLowerCase();
     observations.forEach(o=>{
+      if(!layerState[o.category])return;
       if(q&&!`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q))return;
       const el=document.createElement('button');el.className='marker'+(o.id===selectedId?' selected':'');el.style.left=(o.x*100)+'%';el.style.top=(o.y*100)+'%';el.title=o.title;el.setAttribute('aria-label',o.title);
       el.onclick=e=>{e.stopPropagation();selectedId=o.id;render();};markersEl.append(el);
     });
-    $('observation-count').textContent=observations.length;\n    const ac=$('analytics-count');if(ac)ac.textContent=observations.length;
+    $('observation-count').textContent=observations.length;const ac=$('analytics-count');if(ac)ac.textContent=observations.length;\n    const ac=$('analytics-count');if(ac)ac.textContent=observations.length;
     $('delete-selected').disabled=!selectedId||!observations.some(o=>o.id===selectedId);
     const list=$('observation-list');list.innerHTML='';
     const filtered=observations.filter(o=>layerState[o.category]&&(!q||`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q));
@@ -111,8 +112,18 @@
   $('clear-observations').onclick=()=>{if(!observations.length)return;if(!confirm('Удалить все наблюдения и метки? Это действие нельзя отменить.'))return;observations=[];selectedId=null;routeIds=[];persist();};
   document.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&selectedId&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!$('observation-dialog').open){e.preventDefault();removeObservation(selectedId);}});
   $('export-data').onclick=()=>{const blob=new Blob([JSON.stringify({region:'Северная Зона',exportedAt:new Date().toISOString(),observations},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stalzone-observations.json';a.click();URL.revokeObjectURL(a.href);};
-  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));$('assistant-tab').hidden=t.dataset.tab!=='assistant';$('data-tab').hidden=t.dataset.tab!=='data';});
-  $('toggle-ai').onclick=()=>{document.querySelector('[data-tab="assistant"]').click();$('chat-input').focus();};
+  function showPanel(which){
+    $('assistant-tab').hidden=which!=='assistant';
+    $('data-tab').hidden=which!=='data';
+    $('analytics-tab').hidden=which!=='analytics';
+    document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.tab===which||(which==='assistant'&&b.dataset.tab==='map-view')));
+  }
+  document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='map-view'){showPanel('assistant');$('map-view').scrollIntoView({behavior:'smooth',block:'start'});}else showPanel(b.dataset.tab);});
+  $('toggle-ai').onclick=()=>{showPanel('assistant');$('chat-input').focus();};
+  $('collapse-ai').onclick=()=>{const p=document.querySelector('.side-panel');p.classList.toggle('collapsed');$('collapse-ai').textContent=p.classList.contains('collapsed')?'+':'−';};
+  $('layer-all').onchange=e=>{Object.keys(layerState).forEach(k=>layerState[k]=e.target.checked);document.querySelectorAll('[data-layer]').forEach(c=>c.checked=e.target.checked);render();};
+  document.querySelectorAll('[data-layer]').forEach(c=>c.onchange=()=>{layerState[c.dataset.layer]=c.checked;$('layer-all').checked=Object.values(layerState).every(Boolean);render();});
+  $('reset-map').onclick=async()=>{try{const db=await mapDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).delete('custom-map');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();if(customMapUrl){URL.revokeObjectURL(customMapUrl);customMapUrl=null;}img.src='./north-zone.webp';$('mini-map-image').src='./north-zone.webp';$('map-title').textContent='Северная Зона';}catch(err){alert('Не удалось вернуть исходную карту.');}};
   document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{ $('chat-input').value=b.dataset.prompt; $('chat-form').requestSubmit(); });
   function addMessage(role,text,meta=''){const row=document.createElement('div');row.className='message '+role;const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=role==='assistant'?'✦':'Я';const bubble=document.createElement('div');bubble.className='bubble';const label=document.createElement('b');label.textContent=role==='assistant'?'STALZONE AI':'ТЫ';const p=document.createElement('p');p.textContent=text;bubble.append(label,p);if(meta){const sm=document.createElement('small');sm.textContent=meta;bubble.append(sm);}row.append(avatar,bubble);$('chat-messages').append(row);$('chat-messages').scrollTop=$('chat-messages').scrollHeight;return row;}
   async function sendChat(text){const api=window.STALZONE_CONFIG?.apiBase?.replace(/\/$/,'');if(!api){addMessage('assistant','ИИ ещё не подключён к серверу. Сначала нужно развернуть backend/worker.js в Cloudflare и указать его адрес в config.js. Ключ API в браузер добавлять нельзя.','Ожидает настройки API');return;}const selected=observations.find(o=>o.id===selectedId);const context={region:'Северная Зона',selectedPoint:selected?{title:selected.title,category:categoryName(selected.category),note:selected.note,position:{x:selected.x,y:selected.y}}:null,observations:observations.map(o=>({title:o.title,category:categoryName(o.category),note:o.note,created:o.created,position:{x:o.x,y:o.y}}))};const pending=addMessage('assistant','Анализирую данные карты…');$('send-message').disabled=true;try{const response=await fetch(api+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,context,history:history.slice(-8)})});const data=await response.json();if(!response.ok)throw new Error(data.error||`Ошибка сервера ${response.status}`);pending.querySelector('p').textContent=data.reply||'Не удалось получить ответ.';history.push({role:'user',content:text},{role:'assistant',content:data.reply||''});}catch(err){pending.querySelector('p').textContent='Не удалось связаться с STALZONE AI: '+err.message;}finally{$('send-message').disabled=false;$('chat-messages').scrollTop=$('chat-messages').scrollHeight;}}
