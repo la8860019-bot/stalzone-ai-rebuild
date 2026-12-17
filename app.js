@@ -8,7 +8,7 @@
   function persist(){ localStorage.setItem(STORAGE, JSON.stringify(observations)); render(); }
   function transform(){ world.style.transform=`translate(${x}px,${y}px) scale(${scale})`; $('zoom-value').textContent=Math.round(scale*100)+'%'; }
   function fit(){ if(!img.naturalWidth)return; const s=Math.min((stage.clientWidth-24)/img.naturalWidth,(stage.clientHeight-24)/img.naturalHeight); scale=s; x=(stage.clientWidth-img.naturalWidth*s)/2; y=(stage.clientHeight-img.naturalHeight*s)/2; transform(); }
-  img.addEventListener('load',fit); img.addEventListener('error',()=>$('map-empty').hidden=false); if(img.complete&&img.naturalWidth)fit();
+  img.addEventListener('load',()=>{$('map-empty').hidden=true;fit();}); img.addEventListener('error',()=>{$('map-empty').textContent='Не удалось загрузить карту. Проверьте файл north-zone.webp.';$('map-empty').hidden=false;}); if(img.complete&&img.naturalWidth){$('map-empty').hidden=true;fit();}
   function zoom(factor,cx=stage.clientWidth/2,cy=stage.clientHeight/2){const next=Math.max(.08,Math.min(7,scale*factor));const k=next/scale;x=cx-(cx-x)*k;y=cy-(cy-y)*k;scale=next;transform();}
   $('zoom-in').onclick=()=>zoom(1.25); $('zoom-out').onclick=()=>zoom(.8); $('fit-map').onclick=fit;
   $('fullscreen').onclick=()=>{if(!document.fullscreenElement)stage.requestFullscreen?.();else document.exitFullscreen?.();};
@@ -16,6 +16,7 @@
   function pointAt(clientX,clientY){const r=world.getBoundingClientRect();return {x:(clientX-r.left)/(img.naturalWidth*scale),y:(clientY-r.top)/(img.naturalHeight*scale)};}
   function finishDrag(e,allowPick=true){
     if(!drag)return;
+    if(e.pointerId!==undefined&&e.pointerId!==drag.pointerId)return;
     const active=drag; drag=null;
     try{if(stage.hasPointerCapture(active.pointerId))stage.releasePointerCapture(active.pointerId);}catch{}
     if(allowPick&&!active.moved&&addingObservation&&img.naturalWidth){
@@ -24,7 +25,7 @@
     }
   }
   stage.addEventListener('pointerdown',e=>{
-    if(e.button!==undefined&&e.button!==0)return;
+    if(!e.isPrimary||(e.button!==undefined&&e.button!==0))return;
     if(e.target.closest('.marker'))return;
     drag={pointerId:e.pointerId,sx:e.clientX,sy:e.clientY,x,y,moved:false};
     try{stage.setPointerCapture(e.pointerId);}catch{}
@@ -39,16 +40,19 @@
   stage.addEventListener('pointerup',e=>finishDrag(e,true));
   stage.addEventListener('pointercancel',e=>finishDrag(e,false));
   stage.addEventListener('lostpointercapture',e=>{if(drag&&e.pointerId===drag.pointerId)finishDrag(e,false);});
-  window.addEventListener('pointerup',e=>finishDrag(e,true));
-  window.addEventListener('pointercancel',e=>finishDrag(e,false));
+  window.addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.pointerId)finishDrag(e,true)});
+  window.addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.pointerId)finishDrag(e,false)});
   window.addEventListener('blur',()=>{if(drag)finishDrag({clientX:0,clientY:0},false);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&drag)finishDrag({clientX:0,clientY:0},false);});
   function render(){markersEl.innerHTML='';const q=$('search-observations').value.toLowerCase();observations.forEach(o=>{if(q&&!`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q))return;const el=document.createElement('button');el.className='marker'+(o.id===selectedId?' selected':'');el.style.left=(o.x*100)+'%';el.style.top=(o.y*100)+'%';el.title=o.title;el.setAttribute('aria-label',o.title);el.onclick=e=>{e.stopPropagation();selectedId=o.id;render();};markersEl.append(el);});$('observation-count').textContent=observations.length;const list=$('observation-list');list.innerHTML='';const filtered=observations.filter(o=>!q||`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q));if(!filtered.length){list.innerHTML='<div class="empty-state">Пока нет подходящих наблюдений.</div>';}
     filtered.slice().reverse().forEach(o=>{const card=document.createElement('article');card.className='observation-card';const title=document.createElement('b');title.textContent=o.title;const meta=document.createElement('small');meta.textContent=`${categoryName(o.category)} · ${new Date(o.created).toLocaleString('ru-RU')}`;card.append(title,meta);if(o.note){const p=document.createElement('p');p.textContent=o.note;card.append(p);}card.onclick=()=>{selectedId=o.id;routeIds=[];render();const rect=stage.getBoundingClientRect();const wx=o.x*img.naturalWidth,wy=o.y*img.naturalHeight;x=stage.clientWidth/2-wx*scale;y=stage.clientHeight/2-wy*scale;transform();$('assistant-tab').hidden=false;$('data-tab').hidden=true;document.querySelector('[data-tab="assistant"]').classList.add('active');document.querySelector('[data-tab="data"]').classList.remove('active');};list.append(card);});drawRoute(); }
   function categoryName(c){return ({artifact:'Артефакт',anomaly:'Аномалия',location:'Ориентир',other:'Другое'})[c]||'Наблюдение';}
   function drawRoute(){const svg=$('route-layer');svg.innerHTML='';if(routeIds.length!==2)return;const a=observations.find(o=>o.id===routeIds[0]),b=observations.find(o=>o.id===routeIds[1]);if(!a||!b)return;const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',a.x*img.naturalWidth);line.setAttribute('y1',a.y*img.naturalHeight);line.setAttribute('x2',b.x*img.naturalWidth);line.setAttribute('y2',b.y*img.naturalHeight);line.setAttribute('class','route-line');svg.setAttribute('viewBox',`0 0 ${img.naturalWidth} ${img.naturalHeight}`);svg.append(line);}
-  $('observation-form').addEventListener('submit',e=>{e.preventDefault();if(!pendingPoint)return;observations.push({id:crypto.randomUUID?.()||String(Date.now()),...pendingPoint,title:$('obs-title').value.trim(),category:$('obs-category').value,note:$('obs-note').value.trim(),created:new Date().toISOString()});pendingPoint=null;$('observation-dialog').close();$('observation-form').reset();persist();});
-  $('add-observation').onclick=()=>{if(!img.naturalWidth)return;addingObservation=true;stage.style.cursor='crosshair';$('coord-readout').textContent='Режим добавления: нажми на карту';};
+  $('observation-form').addEventListener('submit',e=>{e.preventDefault();if(!pendingPoint)return;const title=$('obs-title').value.trim();if(!title){$('obs-title').focus();return;}observations.push({id:crypto.randomUUID?.()||String(Date.now()),...pendingPoint,title,category:$('obs-category').value,note:$('obs-note').value.trim(),created:new Date().toISOString()});pendingPoint=null;$('observation-dialog').close('saved');$('observation-form').reset();persist();});
+  $('close-observation').onclick=()=> $('observation-dialog').close('cancel');
+  $('observation-dialog').addEventListener('close',()=>{pendingPoint=null;addingObservation=false;stage.style.cursor='grab';});
+  $('observation-dialog').addEventListener('click',e=>{if(e.target===$('observation-dialog'))$('observation-dialog').close('cancel');});
+  $('add-observation').onclick=()=>{if(!img.naturalWidth)return;if(addingObservation){addingObservation=false;stage.style.cursor='grab';$('coord-readout').textContent='Режим добавления отменён';return;}addingObservation=true;stage.style.cursor='crosshair';$('coord-readout').textContent='Режим добавления: нажми на карту';};
   $('search-observations').oninput=render;
   $('export-data').onclick=()=>{const blob=new Blob([JSON.stringify({region:'Северная Зона',exportedAt:new Date().toISOString(),observations},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stalzone-observations.json';a.click();URL.revokeObjectURL(a.href);};
   document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));$('assistant-tab').hidden=t.dataset.tab!=='assistant';$('data-tab').hidden=t.dataset.tab!=='data';});
