@@ -75,19 +75,19 @@
   function render(){
     markersEl.innerHTML='';const q=$('search-observations').value.toLowerCase();
     observations.forEach(o=>{
-      if(q&&!\x60${o.title} ${o.note} ${o.category}\x60.toLowerCase().includes(q))return;
+      if(q&&!`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q))return;
       const el=document.createElement('button');el.className='marker'+(o.id===selectedId?' selected':'');el.style.left=(o.x*100)+'%';el.style.top=(o.y*100)+'%';el.title=o.title;el.setAttribute('aria-label',o.title);
       el.onclick=e=>{e.stopPropagation();selectedId=o.id;render();};markersEl.append(el);
     });
     $('observation-count').textContent=observations.length;
     $('delete-selected').disabled=!selectedId||!observations.some(o=>o.id===selectedId);
     const list=$('observation-list');list.innerHTML='';
-    const filtered=observations.filter(o=>!q||\x60${o.title} ${o.note} ${o.category}\x60.toLowerCase().includes(q));
+    const filtered=observations.filter(o=>!q||`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q));
     if(!filtered.length)list.innerHTML='<div class="empty-state">Пока нет подходящих наблюдений.</div>';
     filtered.slice().reverse().forEach(o=>{
       const card=document.createElement('article');card.className='observation-card';
       const title=document.createElement('b');title.textContent=o.title;
-      const meta=document.createElement('small');meta.textContent=\x60${categoryName(o.category)} · ${new Date(o.created).toLocaleString('ru-RU')}\x60;
+      const meta=document.createElement('small');meta.textContent=`${categoryName(o.category)} · ${new Date(o.created).toLocaleString('ru-RU')}`;
       const details=document.createElement('div');details.className='observation-details';details.append(title,meta);
       if(o.note){const p=document.createElement('p');p.textContent=o.note;details.append(p);}
       const actions=document.createElement('div');actions.className='observation-actions';
