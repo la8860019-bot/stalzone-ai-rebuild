@@ -113,3 +113,20 @@ button{color:inherit}
 @media(max-width:1320px){.app-shell{padding:0 14px}.workspace{grid-template-columns:196px minmax(0,1fr) 290px;gap:10px}.topbar{grid-template-columns:minmax(220px,1fr) auto minmax(220px,1fr);gap:10px}.nav-item{min-width:105px;padding:0 10px}.brand b{font-size:21px}.map-footer{gap:7px}.map-footer .small-button,.map-footer .accent-button{font-size:8px;padding:8px}}
 @media(max-width:1050px){.workspace{grid-template-columns:190px minmax(0,1fr)}.side-panel{grid-column:1/-1;min-height:420px}.assistant-content{min-height:360px}.chat-messages{max-height:230px}.topbar{grid-template-columns:1fr auto}.main-nav{display:none}.top-right{gap:10px}.map-stage{height:65vh;min-height:430px}}
 @media(max-width:640px){.app-shell{padding:0 8px}.topbar{height:65px}.brand-mark{width:39px;height:39px;flex-basis:39px;font-size:21px}.brand b{font-size:16px}.brand small{font-size:7px}.online{display:none}.ai-top{padding:9px;font-size:8px}.workspace{grid-template-columns:1fr}.layers-panel{min-height:0;padding:12px}.layer-list{grid-template-columns:1fr 1fr;gap:0 10px}.layer-row{min-height:34px;font-size:10px}.side-separator,.mini-map,.side-hint,.side-reset{display:none}.upload-control{margin-top:8px}.map-toolbar{min-height:70px;padding:10px}.map-toolbar h1{font-size:16px}.map-tools{gap:3px}.map-tools button{padding:7px;font-size:8px}.map-stage{height:60vh;min-height:340px}.map-footer{flex-wrap:wrap;font-size:8px}.map-footer span:nth-child(2){margin-left:0}.map-footer .accent-button{margin-left:auto}.side-panel{grid-column:auto;min-height:430px}.app-footer{font-size:6px}.observation-card{flex-direction:column}.observation-actions{align-self:flex-end}}
+
+.wiki-heading{margin-top:0;padding-bottom:10px;font-size:9px}
+.wiki-layer-list{display:grid;gap:1px;padding:7px 0 2px}
+.wiki-layer-list .layer-row{min-height:33px;grid-template-columns:24px minmax(0,1fr) 16px;gap:6px;font-size:10px}
+.wiki-layer-list .layer-row small{color:#84917e;font:8px 'IBM Plex Mono';margin-left:3px}
+.wiki-import{padding-top:7px}
+.wiki-import .upload-control{font-size:9px}
+.wiki-import .side-hint{margin:8px 1px 0;font-size:8px;line-height:1.5}
+.wiki-marker{position:absolute;width:13px;height:13px;transform:translate(-50%,-50%);border:1.5px solid #e8edda;border-radius:3px;background:#a9c77a;box-shadow:0 0 0 3px #a9c77a35,0 0 10px #a9c77a;pointer-events:auto;cursor:pointer}
+.wiki-marker:after{position:absolute;inset:3px;background:#26351e;content:'';border-radius:1px}
+.wiki-event{background:#d58e55;box-shadow:0 0 0 3px #d58e5535,0 0 10px #d58e55}
+.wiki-mutant{background:#ad8ad7;box-shadow:0 0 0 3px #ad8ad735,0 0 10px #ad8ad7}
+.wiki-camp{background:#a5c878;box-shadow:0 0 0 3px #a5c87835,0 0 10px #a5c878}
+.wiki-wikiAnomaly{background:#d8b45d;box-shadow:0 0 0 3px #d8b45d35,0 0 10px #d8b45d}
+.wiki-shelter{background:#aeb8ad;box-shadow:0 0 0 3px #aeb8ad35,0 0 10px #aeb8ad}
+.wiki-contamination{background:#d56d5e;box-shadow:0 0 0 3px #d56d5e35,0 0 10px #d56d5e}
+@media(max-width:640px){.wiki-layer-list{grid-template-columns:1fr 1fr;gap:0 10px}.wiki-layer-list .layer-row{min-height:32px}.wiki-import .side-hint{display:block}}
