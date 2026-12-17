@@ -81,9 +81,10 @@
   function render(){
     markersEl.innerHTML='';const q=$('search-observations').value.toLowerCase();
     wikiObjects.forEach(o=>{
-      if(!wikiLayerState[o.category])return;
+      const wikiQuery=($('search-wiki-objects')?.value||'').trim().toLowerCase();
+      if(!wikiLayerState[o.category]|| (wikiQuery&&!`${o.title||''} ${o.description||''} ${o.name||''}`.toLowerCase().includes(wikiQuery)))return;
       const el=document.createElement('button');el.className='wiki-marker wiki-'+o.category;el.style.left=(o.x*100)+'%';el.style.top=(o.y*100)+'%';el.title=o.title;el.setAttribute('aria-label',o.title);
-      el.onclick=e=>{e.stopPropagation();$('coord-readout').textContent=o.title+(o.description?' — '+o.description:'');};
+      el.onclick=e=>{e.stopPropagation();$('wiki-card-title').textContent=o.title||o.name||'Без названия';$('wiki-card-description').textContent=o.description||'Описание для этого объекта отсутствует в источнике.';$('wiki-object-card').hidden=false;$('coord-readout').textContent=(o.title||o.name||'Объект')+(o.description?' — '+o.description:'');};
       markersEl.append(el);
     });
     observations.forEach(o=>{
@@ -112,6 +113,9 @@
     });
     drawRoute();
   }
+  $('wiki-card-close')?.addEventListener('click',()=>{$('wiki-object-card').hidden=true;});
+  $('search-wiki-objects')?.addEventListener('input',render);
+  document.querySelectorAll('[data-wiki-layer]').forEach(el=>el.addEventListener('change',()=>{wikiLayerState[el.dataset.wikiLayer]=el.checked;render();}));
   function categoryName(c){return ({artifact:'Артефакт',anomaly:'Аномалия',location:'Ориентир',other:'Другое'})[c]||'Наблюдение';}
   function drawRoute(){const svg=$('route-layer');svg.innerHTML='';if(routeIds.length!==2)return;const a=observations.find(o=>o.id===routeIds[0]),b=observations.find(o=>o.id===routeIds[1]);if(!a||!b)return;const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',a.x*img.naturalWidth);line.setAttribute('y1',a.y*img.naturalHeight);line.setAttribute('x2',b.x*img.naturalWidth);line.setAttribute('y2',b.y*img.naturalHeight);line.setAttribute('class','route-line');svg.setAttribute('viewBox',`0 0 ${img.naturalWidth} ${img.naturalHeight}`);svg.append(line);}
   $('observation-form').addEventListener('submit',e=>{e.preventDefault();if(!pendingPoint)return;const title=$('obs-title').value.trim();if(!title){$('obs-title').focus();return;}observations.push({id:crypto.randomUUID?.()||String(Date.now()),...pendingPoint,title,category:$('obs-category').value,note:$('obs-note').value.trim(),created:new Date().toISOString()});pendingPoint=null;$('observation-dialog').close('saved');$('observation-form').reset();persist();});
