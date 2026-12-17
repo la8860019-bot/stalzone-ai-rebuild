@@ -2,50 +2,73 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10130f"><meta name="description" content="STALZONE MAP — интерактивная карта Северной Зоны с ИИ-помощником.">
-<title>STALZONE MAP — Северная Зона</title><link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0b0d0b"><meta name="description" content="STALZONE — интерактивная карта Северной Зоны.">
+<title>STALZONE — Field Intelligence System</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="app-shell">
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="STALZONE MAP"><span class="brand-mark">S</span><span><b>STALZONE</b><small>FIELD INTELLIGENCE / NORTH ZONE</small></span></a>
-    <div class="top-status"><i></i><span>КАРТА СООБЩЕСТВА</span><span class="version">PRE-ALPHA</span></div>
-    <button id="toggle-ai" class="ai-top"><span>✦</span> STALZONE AI</button>
-  </header>
-  <main class="workspace">
-    <section class="map-panel">
-      <div class="map-toolbar">
-        <div><div class="eyebrow">ТЕРРИТОРИЯ / 01</div><h1>Северная Зона</h1></div>
-        <div class="map-tools"><button id="zoom-out" title="Уменьшить">−</button><button id="zoom-in" title="Увеличить">+</button><button id="fit-map" title="Вписать карту">Вписать</button><button id="upload-map" title="Загрузить свою карту">Своя карта</button><input id="map-file" type="file" accept="image/*" hidden><button id="fullscreen" title="Полный экран">⛶</button></div>
-      </div>
-      <div class="map-stage" id="map-stage">
-        <div class="map-world" id="map-world"><img id="zone-map" src="./north-zone.webp" alt="Карта Северной Зоны"><svg id="route-layer" class="route-layer"></svg><div id="markers" class="markers"></div></div>
-        <div class="map-empty" id="map-empty" hidden>Не удалось загрузить карту. Проверьте файл north-zone.webp.</div>
-        <div class="map-hud"><span><i class="hud-dot"></i> LIVE MAP DATA</span><span id="zoom-value">100%</span></div>
-        <div class="map-legend"><b>УСЛОВНЫЕ ОБОЗНАЧЕНИЯ</b><span><i class="legend-dot observed"></i> Наблюдение игрока</span><span><i class="legend-dot selected"></i> Выбранная точка</span></div>
-      </div>
-      <div class="map-footer"><span id="coord-readout">Координаты: —</span><span><b id="observation-count">0</b> наблюдений сообщества</span><button id="delete-selected" class="small-button danger-button" disabled>Удалить выбранную метку</button><button id="add-observation" class="accent-button">＋ Добавить наблюдение</button></div>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="STALZONE"><span class="brand-mark">☢</span><span><b>STALZONE</b><small>FIELD INTELLIGENCE SYSTEM</small></span></a>
+  <nav class="main-nav" aria-label="Разделы">
+    <button class="nav-item active" data-tab="map-view">⌖ <span>КАРТА</span></button>
+    <button class="nav-item" data-tab="data"><span class="nav-icon">♙</span><span>ДАННЫЕ</span></button>
+    <button class="nav-item" data-tab="analytics"><span class="nav-icon">⁙</span><span>АНАЛИТИКА</span></button>
+  </nav>
+  <div class="top-right"><span class="online"><i></i> Локальный режим</span><button id="toggle-ai" class="ai-top">✧ STALZONE AI</button></div>
+</header>
+<main id="map-view" class="workspace">
+  <aside class="layers-panel">
+    <div class="panel-heading"><span>СЛОИ КАРТЫ</span><span class="chevron">⌄</span></div>
+    <div class="layer-list">
+      <label class="layer-row"><span class="layer-symbol green">⌖</span><span>Наблюдения</span><input type="checkbox" id="layer-all" checked><i></i></label>
+      <label class="layer-row"><span class="layer-symbol yellow">☢</span><span>Артефакты</span><input type="checkbox" data-layer="artifact" checked><i></i></label>
+      <label class="layer-row"><span class="layer-symbol purple">◈</span><span>Аномалии</span><input type="checkbox" data-layer="anomaly" checked><i></i></label>
+      <label class="layer-row"><span class="layer-symbol grey">⌂</span><span>Ориентиры</span><input type="checkbox" data-layer="location" checked><i></i></label>
+      <label class="layer-row"><span class="layer-symbol orange">＋</span><span>Другое</span><input type="checkbox" data-layer="other" checked><i></i></label>
+    </div>
+    <div class="side-separator"></div>
+    <button id="upload-map" class="upload-control">＋ ЗАГРУЗИТЬ СВОЮ КАРТУ</button><input id="map-file" type="file" accept="image/*" hidden>
+    <div class="mini-map"><img id="mini-map-image" src="./north-zone.webp" alt=""><div class="mini-frame"></div></div>
+    <p class="side-hint">Перетаскивай карту мышью. Колесо — масштаб. Границы перемещения ограничены изображением.</p>
+    <button id="reset-map" class="side-reset">Вернуть исходную карту</button>
+  </aside>
+  <section class="map-panel">
+    <div class="map-toolbar">
+      <div><div class="eyebrow">ТЕРРИТОРИЯ / СЕКТОР 01</div><h1 id="map-title">Северная Зона</h1></div>
+      <div class="map-tools"><button id="zoom-out" title="Уменьшить">−</button><button id="zoom-in" title="Увеличить">＋</button><button id="fit-map" title="Вписать карту">ВПИСАТЬ</button><button id="fullscreen" title="Полный экран">⛶</button></div>
+    </div>
+    <div class="map-stage" id="map-stage">
+      <div class="map-world" id="map-world"><img id="zone-map" src="./north-zone.webp" alt="Карта Северной Зоны"><svg id="route-layer" class="route-layer"></svg><div id="markers" class="markers"></div></div>
+      <div class="map-empty" id="map-empty" hidden>Не удалось загрузить карту. Выберите другое изображение.</div>
+      <div class="map-hud"><span><i class="hud-dot"></i> КАРТА СООБЩЕСТВА</span><span id="zoom-value">100%</span></div>
+      <div class="map-legend"><b>ОБОЗНАЧЕНИЯ</b><span><i class="legend-dot observed"></i> Наблюдение</span><span><i class="legend-dot selected"></i> Выбранная метка</span></div>
+      <div class="map-crosshair" aria-hidden="true">⌖</div>
+    </div>
+    <div class="map-footer"><span id="coord-readout">Координаты: —</span><span><b id="observation-count">0</b> наблюдений</span><button id="delete-selected" class="small-button danger-button" disabled>УДАЛИТЬ МЕТКУ</button><button id="add-observation" class="accent-button">＋ ДОБАВИТЬ НАБЛЮДЕНИЕ</button></div>
+  </section>
+  <aside class="side-panel">
+    <div class="assistant-title"><span>✧</span> ИИ-ПОМОЩНИК <button id="collapse-ai" title="Свернуть панель">−</button></div>
+    <div class="ai-cover"><div class="signal-line"></div><span>СИСТЕМА МОНИТОРИНГА / NORTH ZONE</span></div>
+    <section id="assistant-tab" class="tab-content assistant-content">
+      <div class="assistant-intro"><div class="ai-emblem">◈</div><div><div class="eyebrow">STALZONE AI</div><h2>Северная Зона</h2></div></div>
+      <p class="muted intro-copy">Состояние сектора и анализ сведений сообщества. ИИ не выдумывает координаты и вероятности появления.</p>
+      <div class="important-head">БЫСТРЫЕ ДЕЙСТВИЯ</div>
+      <div class="quick-prompts"><button data-prompt="Что известно о выбранной точке?">Что здесь известно?</button><button data-prompt="Проанализируй наблюдения сообщества. Укажи, где данных недостаточно.">Анализ данных</button></div>
+      <div id="chat-messages" class="chat-messages" aria-live="polite"><div class="message assistant"><div class="avatar">✧</div><div class="bubble"><b>STALZONE AI</b><p>На связи. Выбери точку на карте или задай вопрос.</p><small>Неподтверждённые сведения будут отмечены.</small></div></div></div>
+      <form id="chat-form" class="chat-form"><textarea id="chat-input" rows="2" maxlength="1800" placeholder="Сообщение системе…" aria-label="Сообщение ИИ"></textarea><button type="submit" id="send-message" aria-label="Отправить">➤</button></form>
+      <div class="ai-disclaimer">ДАННЫЕ СООБЩЕСТВА · ИИ МОЖЕТ ОШИБАТЬСЯ</div>
     </section>
-    <aside class="side-panel">
-      <div class="tabs"><button class="tab active" data-tab="assistant">✦ ИИ-ПОМОЩНИК</button><button class="tab" data-tab="data">ДАННЫЕ</button></div>
-      <section id="assistant-tab" class="tab-content assistant-content">
-        <div class="assistant-intro"><div class="ai-emblem">✦</div><div><div class="eyebrow">STALZONE INTELLIGENCE</div><h2>Твой проводник по Зоне</h2></div></div>
-        <p class="muted intro-copy">Спрашивай об артефактах, точках интереса, маршрутах и наблюдениях игроков. ИИ использует данные карты и честно отмечает, где информации недостаточно.</p>
-        <div class="quick-prompts"><button data-prompt="Что известно об этой точке на карте?">Что здесь известно?</button><button data-prompt="Помоги составить безопасный маршрут между выбранными точками.">Построить маршрут</button><button data-prompt="Проанализируй наблюдения сообщества. Где данных пока недостаточно?">Анализ наблюдений</button></div>
-        <div id="chat-messages" class="chat-messages" aria-live="polite"><div class="message assistant"><div class="avatar">✦</div><div class="bubble"><b>STALZONE AI</b><p>На связи. Я могу анализировать карту и наблюдения сообщества. Выбери точку или задай вопрос.</p><small>Сведения без подтверждения будут помечены отдельно.</small></div></div></div>
-        <form id="chat-form" class="chat-form"><textarea id="chat-input" rows="2" maxlength="1800" placeholder="Спроси ИИ о Северной Зоне…" aria-label="Сообщение ИИ"></textarea><button type="submit" id="send-message" aria-label="Отправить">➤</button></form>
-        <div class="ai-disclaimer">ИИ может ошибаться. Не воспринимай неподтверждённые сведения как гарантированный спавн или точный прогноз.</div>
-      </section>
-      <section id="data-tab" class="tab-content data-content" hidden>
-        <div class="data-head"><div><div class="eyebrow">COMMUNITY INTEL</div><h2>Наблюдения</h2></div><div class="data-actions"><button id="clear-observations" class="small-button danger-button" title="Удалить все наблюдения">Очистить</button><button id="export-data" class="small-button">Экспорт</button></div></div>
-        <input id="search-observations" class="search-input" placeholder="Поиск по наблюдениям…">
-        <div id="observation-list" class="observation-list"><div class="empty-state">Пока нет наблюдений. Добавь первое на карте.</div></div>
-        <div class="data-note">Данные локальные на этом устройстве. Импорт и синхронизация между игроками будут добавлены отдельно.</div>
-      </section>
-    </aside>
-  </main>
-  <footer class="app-footer"><span>STALZONE MAP / COMMUNITY PROJECT</span><span>ДАННЫЕ НЕ ЯВЛЯЮТСЯ ОФИЦИАЛЬНОЙ ИНФОРМАЦИЕЙ ИГРЫ</span></footer>
+    <section id="data-tab" class="tab-content data-content" hidden>
+      <div class="data-head"><div><div class="eyebrow">COMMUNITY INTEL</div><h2>Наблюдения</h2></div><div class="data-actions"><button id="clear-observations" class="small-button danger-button">Очистить</button><button id="export-data" class="small-button">Экспорт</button></div></div>
+      <input id="search-observations" class="search-input" placeholder="Поиск по наблюдениям…">
+      <div id="observation-list" class="observation-list"><div class="empty-state">Пока нет наблюдений.</div></div>
+      <div class="data-note">Наблюдения сохраняются локально на этом устройстве.</div>
+    </section>
+    <section id="analytics-tab" class="tab-content analytics-content" hidden><div class="eyebrow">АНАЛИТИКА СООБЩЕСТВА</div><h2>Сводка данных</h2><div class="metric"><span>Всего наблюдений</span><b id="analytics-count">0</b></div><p class="muted">Аналитика появится по мере поступления подтверждённых наблюдений. При недостатке данных выводы не строятся.</p></section>
+  </aside>
+</main>
+<footer class="app-footer"><span>STALZONE / FIELD INTELLIGENCE SYSTEM</span><span>НЕОФИЦИАЛЬНЫЙ ПРОЕКТ СООБЩЕСТВА</span></footer>
 </div>
-<dialog id="observation-dialog" class="modal"><form method="dialog" id="observation-form"><div class="modal-head"><div><div class="eyebrow">НОВОЕ СООБЩЕНИЕ</div><h2>Добавить наблюдение</h2></div><button type="button" class="close-modal" id="close-observation" aria-label="Закрыть">×</button></div><p class="muted">Сначала выбери место на карте, затем заполни данные.</p><label>Что обнаружено<input id="obs-title" maxlength="80" required placeholder="Например: найден артефакт"></label><label>Категория<select id="obs-category"><option value="artifact">Артефакт</option><option value="anomaly">Аномалия</option><option value="location">Место / ориентир</option><option value="other">Другое</option></select></label><label>Подробности<textarea id="obs-note" maxlength="500" rows="3" placeholder="Что именно увидел, условия, время…"></textarea></label><div class="picked-coord" id="picked-coord">Точка на карте не выбрана</div><button type="submit" class="accent-button full-button">Сохранить наблюдение</button></form></dialog>
+<dialog id="observation-dialog" class="modal"><form method="dialog" id="observation-form"><div class="modal-head"><div><div class="eyebrow">НОВОЕ СООБЩЕНИЕ</div><h2>Добавить наблюдение</h2></div><button type="button" class="close-modal" id="close-observation" aria-label="Закрыть">×</button></div><p class="muted">Выбери место на карте, затем заполни данные.</p><label>Что обнаружено<input id="obs-title" maxlength="80" required placeholder="Например: найден артефакт"></label><label>Категория<select id="obs-category"><option value="artifact">Артефакт</option><option value="anomaly">Аномалия</option><option value="location">Место / ориентир</option><option value="other">Другое</option></select></label><label>Подробности<textarea id="obs-note" maxlength="500" rows="3" placeholder="Описание, условия, время…"></textarea></label><div class="picked-coord" id="picked-coord">Точка на карте не выбрана</div><button type="submit" class="accent-button full-button">СОХРАНИТЬ НАБЛЮДЕНИЕ</button></form></dialog>
 <script src="config.js"></script><script src="app.js"></script>
 </body></html>
