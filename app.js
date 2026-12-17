@@ -60,8 +60,45 @@
   window.addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.pointerId)finishDrag(e,false)});
   window.addEventListener('blur',()=>{if(drag)finishDrag({clientX:0,clientY:0},false);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&drag)finishDrag({clientX:0,clientY:0},false);});
-  function render(){markersEl.innerHTML='';const q=$('search-observations').value.toLowerCase();observations.forEach(o=>{if(q&&!`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q))return;const el=document.createElement('button');el.className='marker'+(o.id===selectedId?' selected':'');el.style.left=(o.x*100)+'%';el.style.top=(o.y*100)+'%';el.title=o.title;el.setAttribute('aria-label',o.title);el.onclick=e=>{e.stopPropagation();selectedId=o.id;render();};markersEl.append(el);});$('observation-count').textContent=observations.length;const list=$('observation-list');list.innerHTML='';const filtered=observations.filter(o=>!q||`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q));if(!filtered.length){list.innerHTML='<div class="empty-state">Пока нет подходящих наблюдений.</div>';}
-    filtered.slice().reverse().forEach(o=>{const card=document.createElement('article');card.className='observation-card';const title=document.createElement('b');title.textContent=o.title;const meta=document.createElement('small');meta.textContent=`${categoryName(o.category)} · ${new Date(o.created).toLocaleString('ru-RU')}`;card.append(title,meta);if(o.note){const p=document.createElement('p');p.textContent=o.note;card.append(p);}card.onclick=()=>{selectedId=o.id;routeIds=[];render();const rect=stage.getBoundingClientRect();const wx=o.x*img.naturalWidth,wy=o.y*img.naturalHeight;x=stage.clientWidth/2-wx*scale;y=stage.clientHeight/2-wy*scale;transform();$('assistant-tab').hidden=false;$('data-tab').hidden=true;document.querySelector('[data-tab="assistant"]').classList.add('active');document.querySelector('[data-tab="data"]').classList.remove('active');};list.append(card);});drawRoute(); }
+  function removeObservation(id){
+    const item=observations.find(o=>o.id===id);if(!item)return;
+    if(!confirm(`Удалить метку «${item.title}»?`))return;
+    observations=observations.filter(o=>o.id!==id);if(selectedId===id)selectedId=null;routeIds=routeIds.filter(v=>v!==id);persist();
+  }
+  function editObservation(id){
+    const item=observations.find(o=>o.id===id);if(!item)return;
+    const title=prompt('Название метки:',item.title);if(title===null)return;
+    const clean=title.trim();if(!clean){alert('Название не может быть пустым.');return;}
+    const note=prompt('Комментарий к метке:',item.note||'');if(note===null)return;
+    item.title=clean;item.note=note.trim();persist();
+  }
+  function render(){
+    markersEl.innerHTML='';const q=$('search-observations').value.toLowerCase();
+    observations.forEach(o=>{
+      if(q&&!\x60${o.title} ${o.note} ${o.category}\x60.toLowerCase().includes(q))return;
+      const el=document.createElement('button');el.className='marker'+(o.id===selectedId?' selected':'');el.style.left=(o.x*100)+'%';el.style.top=(o.y*100)+'%';el.title=o.title;el.setAttribute('aria-label',o.title);
+      el.onclick=e=>{e.stopPropagation();selectedId=o.id;render();};markersEl.append(el);
+    });
+    $('observation-count').textContent=observations.length;
+    $('delete-selected').disabled=!selectedId||!observations.some(o=>o.id===selectedId);
+    const list=$('observation-list');list.innerHTML='';
+    const filtered=observations.filter(o=>!q||\x60${o.title} ${o.note} ${o.category}\x60.toLowerCase().includes(q));
+    if(!filtered.length)list.innerHTML='<div class="empty-state">Пока нет подходящих наблюдений.</div>';
+    filtered.slice().reverse().forEach(o=>{
+      const card=document.createElement('article');card.className='observation-card';
+      const title=document.createElement('b');title.textContent=o.title;
+      const meta=document.createElement('small');meta.textContent=\x60${categoryName(o.category)} · ${new Date(o.created).toLocaleString('ru-RU')}\x60;
+      const details=document.createElement('div');details.className='observation-details';details.append(title,meta);
+      if(o.note){const p=document.createElement('p');p.textContent=o.note;details.append(p);}
+      const actions=document.createElement('div');actions.className='observation-actions';
+      const edit=document.createElement('button');edit.type='button';edit.className='small-button';edit.textContent='Изменить';edit.onclick=e=>{e.stopPropagation();editObservation(o.id);};
+      const del=document.createElement('button');del.type='button';del.className='small-button danger-button';del.textContent='Удалить';del.onclick=e=>{e.stopPropagation();removeObservation(o.id);};
+      actions.append(edit,del);card.append(details,actions);
+      card.onclick=()=>{selectedId=o.id;routeIds=[];render();const wx=o.x*img.naturalWidth,wy=o.y*img.naturalHeight;x=stage.clientWidth/2-wx*scale;y=stage.clientHeight/2-wy*scale;transform();$('assistant-tab').hidden=false;$('data-tab').hidden=true;document.querySelector('[data-tab="assistant"]').classList.add('active');document.querySelector('[data-tab="data"]').classList.remove('active');};
+      list.append(card);
+    });
+    drawRoute();
+  }
   function categoryName(c){return ({artifact:'Артефакт',anomaly:'Аномалия',location:'Ориентир',other:'Другое'})[c]||'Наблюдение';}
   function drawRoute(){const svg=$('route-layer');svg.innerHTML='';if(routeIds.length!==2)return;const a=observations.find(o=>o.id===routeIds[0]),b=observations.find(o=>o.id===routeIds[1]);if(!a||!b)return;const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',a.x*img.naturalWidth);line.setAttribute('y1',a.y*img.naturalHeight);line.setAttribute('x2',b.x*img.naturalWidth);line.setAttribute('y2',b.y*img.naturalHeight);line.setAttribute('class','route-line');svg.setAttribute('viewBox',`0 0 ${img.naturalWidth} ${img.naturalHeight}`);svg.append(line);}
   $('observation-form').addEventListener('submit',e=>{e.preventDefault();if(!pendingPoint)return;const title=$('obs-title').value.trim();if(!title){$('obs-title').focus();return;}observations.push({id:crypto.randomUUID?.()||String(Date.now()),...pendingPoint,title,category:$('obs-category').value,note:$('obs-note').value.trim(),created:new Date().toISOString()});pendingPoint=null;$('observation-dialog').close('saved');$('observation-form').reset();persist();});
@@ -70,6 +107,9 @@
   $('observation-dialog').addEventListener('click',e=>{if(e.target===$('observation-dialog'))$('observation-dialog').close('cancel');});
   $('add-observation').onclick=()=>{if(!img.naturalWidth)return;if(addingObservation){addingObservation=false;stage.style.cursor='grab';$('coord-readout').textContent='Режим добавления отменён';return;}addingObservation=true;stage.style.cursor='crosshair';$('coord-readout').textContent='Режим добавления: нажми на карту';};
   $('search-observations').oninput=render;
+  $('delete-selected').onclick=()=>{if(selectedId)removeObservation(selectedId);};
+  $('clear-observations').onclick=()=>{if(!observations.length)return;if(!confirm('Удалить все наблюдения и метки? Это действие нельзя отменить.'))return;observations=[];selectedId=null;routeIds=[];persist();};
+  document.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&selectedId&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!$('observation-dialog').open){e.preventDefault();removeObservation(selectedId);}});
   $('export-data').onclick=()=>{const blob=new Blob([JSON.stringify({region:'Северная Зона',exportedAt:new Date().toISOString(),observations},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stalzone-observations.json';a.click();URL.revokeObjectURL(a.href);};
   document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));$('assistant-tab').hidden=t.dataset.tab!=='assistant';$('data-tab').hidden=t.dataset.tab!=='data';});
   $('toggle-ai').onclick=()=>{document.querySelector('[data-tab="assistant"]').click();$('chat-input').focus();};
