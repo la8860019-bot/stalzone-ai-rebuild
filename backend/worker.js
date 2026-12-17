@@ -8,15 +8,18 @@ export default {
   if(!allowed)return json({error:'ALLOWED_ORIGIN is not configured'},503);
   if(origin!==allowed)return json({error:'Origin not allowed'},403, cors);
   if(request.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
+  if(request.method==='GET'&&url.pathname==='/api/health')return json({ok:true,service:'STALZONE AI',configured:Boolean(env.AI_API_KEY&&env.AI_MODEL)},200,cors);
   const url=new URL(request.url);
   if(url.pathname==='/api/health'&&request.method==='GET')return json({ok:true,service:'STALZONE AI',configured:Boolean(env.AI_API_KEY&&env.AI_MODEL)},200,cors);
   if(url.pathname!=='/api/chat')return json({error:'Not found'},404,cors);
   if(request.method!=='POST')return json({error:'Method not allowed'},405,cors);
   if(!env.AI_API_KEY||!env.AI_MODEL)return json({error:'AI backend is not configured'},503,cors);
+  if(!request.headers.get('Content-Type')?.includes('application/json'))return json({error:'Content-Type must be application/json'},415,cors);
   const length=Number(request.headers.get('Content-Length')||0);if(length>24000)return json({error:'Request too large'},413,cors);
   let body;try{body=await request.json();}catch{return json({error:'Invalid JSON'},400,cors);}
   const message=typeof body.message==='string'?body.message.trim():'';if(!message||message.length>1800)return json({error:'Message must contain 1–1800 characters'},400,cors);
   const context=body.context&&typeof body.context==='object'?body.context:{};
+  if(JSON.stringify(context).length>16000)return json({error:'Map context is too large'},413,cors);
   const history=Array.isArray(body.history)?body.history.filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.content==='string').slice(-8).map(x=>({role:x.role,content:x.content.slice(0,1800)})):[];
   const apiUrl=env.AI_API_URL||'https://api.openai.com/v1/chat/completions';
   try{
