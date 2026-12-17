@@ -5,3 +5,12 @@
 /* Custom map upload and strict map viewport */
 #upload-map{border-color:#718b48;color:#dcebc9;background:#26351f}#map-stage{isolation:isolate;outline:1px solid #202a1e;outline-offset:-1px}#map-world{max-width:none;max-height:none}#map-empty{z-index:5}
 @media(max-width:480px){#upload-map{font-size:9px;padding:7px 6px}}
+
+.data-actions,.observation-actions{display:flex;gap:6px;align-items:center}
+.observation-card{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.observation-details{min-width:0;flex:1}
+.observation-actions{flex-shrink:0}
+.danger-button{border-color:#71463b!important;color:#e5a08c!important;background:#2c1d19!important}
+.danger-button:hover{border-color:#c96c59!important;background:#40231e!important}
+#delete-selected:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:480px){.observation-card{flex-direction:column}.observation-actions{align-self:flex-end}.map-footer #delete-selected{margin-left:0}}
