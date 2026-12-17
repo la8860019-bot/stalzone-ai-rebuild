@@ -2,14 +2,30 @@
   const $ = id => document.getElementById(id);
   const stage = $('map-stage'), world = $('map-world'), img = $('zone-map'), markersEl = $('markers');
   const STORAGE = 'stalzone-map-observations-v1';
-  let observations = safeLoad(), scale = 1, x = 0, y = 0, drag = null, pendingPoint = null, selectedId = null, routeIds = [], addingObservation = false;
+  let observations = safeLoad(), scale = 1, x = 0, y = 0, drag = null, pendingPoint = null, selectedId = null, routeIds = [], addingObservation = false, customMapUrl = null;
   let history = [];
   function safeLoad(){ try { const v=JSON.parse(localStorage.getItem(STORAGE)||'[]'); return Array.isArray(v)?v:[]; } catch { return []; } }
   function persist(){ localStorage.setItem(STORAGE, JSON.stringify(observations)); render(); }
-  function transform(){ world.style.transform=`translate(${x}px,${y}px) scale(${scale})`; $('zoom-value').textContent=Math.round(scale*100)+'%'; }
-  function fit(){ if(!img.naturalWidth)return; const s=Math.min((stage.clientWidth-24)/img.naturalWidth,(stage.clientHeight-24)/img.naturalHeight); scale=s; x=(stage.clientWidth-img.naturalWidth*s)/2; y=(stage.clientHeight-img.naturalHeight*s)/2; transform(); }
-  img.addEventListener('load',()=>{$('map-empty').hidden=true;fit();}); img.addEventListener('error',()=>{$('map-empty').textContent='Не удалось загрузить карту. Проверьте файл north-zone.webp.';$('map-empty').hidden=false;}); if(img.complete&&img.naturalWidth){$('map-empty').hidden=true;fit();}
-  function zoom(factor,cx=stage.clientWidth/2,cy=stage.clientHeight/2){const next=Math.max(.08,Math.min(7,scale*factor));const k=next/scale;x=cx-(cx-x)*k;y=cy-(cy-y)*k;scale=next;transform();}
+  function clampPosition(){
+    if(!img.naturalWidth)return;
+    const sw=stage.clientWidth, sh=stage.clientHeight, mw=img.naturalWidth*scale, mh=img.naturalHeight*scale;
+    x=mw<=sw?(sw-mw)/2:Math.min(0,Math.max(sw-mw,x));
+    y=mh<=sh?(sh-mh)/2:Math.min(0,Math.max(sh-mh,y));
+  }
+  function transform(){clampPosition();world.style.transform=`translate(${x}px,${y}px) scale(${scale})`;$('zoom-value').textContent=Math.round(scale*100)+'%';}
+  function fit(){if(!img.naturalWidth)return;const s=Math.min(stage.clientWidth/img.naturalWidth,stage.clientHeight/img.naturalHeight);scale=s;x=(stage.clientWidth-img.naturalWidth*s)/2;y=(stage.clientHeight-img.naturalHeight*s)/2;transform();}
+  img.addEventListener('load',()=>{$('map-empty').hidden=true;fit();});
+  img.addEventListener('error',()=>{$('map-empty').textContent='Не удалось загрузить карту. Выберите другое изображение.';$('map-empty').hidden=false;});
+  if(img.complete&&img.naturalWidth){$('map-empty').hidden=true;fit();}
+  const DB_NAME='stalzone-map-storage',DB_STORE='maps';
+  function mapDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(DB_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+  async function saveCustomMap(blob){const db=await mapDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(blob,'custom-map');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}
+  async function restoreCustomMap(){try{const db=await mapDB();const blob=await new Promise((resolve,reject)=>{const req=db.transaction(DB_STORE).objectStore(DB_STORE).get('custom-map');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();if(blob){customMapUrl=URL.createObjectURL(blob);img.src=customMapUrl;}}catch(err){console.warn('Не удалось восстановить пользовательскую карту',err);}}
+  $('upload-map').onclick=()=>$('map-file').click();
+  $('map-file').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Выберите файл изображения.');e.target.value='';return;}if(file.size>25*1024*1024){alert('Размер карты не должен превышать 25 МБ.');e.target.value='';return;}try{const testUrl=URL.createObjectURL(file);const probe=new Image();probe.onload=async()=>{try{await saveCustomMap(file);if(customMapUrl)URL.revokeObjectURL(customMapUrl);customMapUrl=testUrl;img.src=customMapUrl;addingObservation=false;$('coord-readout').textContent='Загружена пользовательская карта';}catch(err){URL.revokeObjectURL(testUrl);alert('Не удалось сохранить карту в браузере.');}};probe.onerror=()=>{URL.revokeObjectURL(testUrl);alert('Не удалось прочитать это изображение.');};probe.src=testUrl;}catch(err){alert('Не удалось загрузить карту.');}e.target.value='';});
+  restoreCustomMap();
+  if('ResizeObserver'in window){new ResizeObserver(()=>{if(img.naturalWidth)transform();}).observe(stage);}
+  function zoom(factor,cx=stage.clientWidth/2,cy=stage.clientHeight/2){const min=Math.min(stage.clientWidth/img.naturalWidth,stage.clientHeight/img.naturalHeight);const next=Math.max(min,Math.min(8,scale*factor));const k=next/scale;x=cx-(cx-x)*k;y=cy-(cy-y)*k;scale=next;transform();}
   $('zoom-in').onclick=()=>zoom(1.25); $('zoom-out').onclick=()=>zoom(.8); $('fit-map').onclick=fit;
   $('fullscreen').onclick=()=>{if(!document.fullscreenElement)stage.requestFullscreen?.();else document.exitFullscreen?.();};
   stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoom(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top);},{passive:false});
