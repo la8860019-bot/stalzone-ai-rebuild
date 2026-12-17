@@ -166,7 +166,40 @@
   $('reset-map').onclick=async()=>{try{const db=await mapDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).delete('custom-map');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();if(customMapUrl){URL.revokeObjectURL(customMapUrl);customMapUrl=null;}img.src='./north-zone.webp';$('mini-map-image').src='./north-zone.webp';$('map-title').textContent='Северная Зона';}catch(err){alert('Не удалось вернуть исходную карту.');}};
   document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{ $('chat-input').value=b.dataset.prompt; $('chat-form').requestSubmit(); });
   function addMessage(role,text,meta=''){const row=document.createElement('div');row.className='message '+role;const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=role==='assistant'?'✦':'Я';const bubble=document.createElement('div');bubble.className='bubble';const label=document.createElement('b');label.textContent=role==='assistant'?'STALZONE AI':'ТЫ';const p=document.createElement('p');p.textContent=text;bubble.append(label,p);if(meta){const sm=document.createElement('small');sm.textContent=meta;bubble.append(sm);}row.append(avatar,bubble);$('chat-messages').append(row);$('chat-messages').scrollTop=$('chat-messages').scrollHeight;return row;}
-  async function sendChat(text){const api=window.STALZONE_CONFIG?.apiBase?.replace(/\/$/,'');if(!api){addMessage('assistant','ИИ ещё не подключён к серверу. Сначала нужно развернуть backend/worker.js в Cloudflare и указать его адрес в config.js. Ключ API в браузер добавлять нельзя.','Ожидает настройки API');return;}const selected=observations.find(o=>o.id===selectedId);const context={region:'Северная Зона',selectedPoint:selected?{title:selected.title,category:categoryName(selected.category),note:selected.note,position:{x:selected.x,y:selected.y}}:null,observations:observations.map(o=>({title:o.title,category:categoryName(o.category),note:o.note,created:o.created,position:{x:o.x,y:o.y}}))};const pending=addMessage('assistant','Анализирую данные карты…');$('send-message').disabled=true;try{const response=await fetch(api+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,context,history:history.slice(-8)})});const data=await response.json();if(!response.ok)throw new Error(data.error||`Ошибка сервера ${response.status}`);pending.querySelector('p').textContent=data.reply||'Не удалось получить ответ.';history.push({role:'user',content:text},{role:'assistant',content:data.reply||''});}catch(err){pending.querySelector('p').textContent='Не удалось связаться с STALZONE AI: '+err.message;}finally{$('send-message').disabled=false;$('chat-messages').scrollTop=$('chat-messages').scrollHeight;}}
+  async function sendChat(text){
+    const api=window.STALZONE_CONFIG?.apiBase?.replace(/\/$/,'');
+    if(!api){addMessage('assistant','Сервер ИИ пока не настроен. Backend уже подготовлен, осталось развернуть Worker в Cloudflare, добавить секрет AI_API_KEY и указать адрес Worker в config.js. Ключ нельзя помещать в браузер или GitHub.','Ожидает подключения сервера');return;}
+    const selected=observations.find(o=>o.id===selectedId);
+    const context={
+      region:'Северная Зона',
+      mapTitle:$('map-title')?.textContent||'Северная Зона',
+      selectedPoint:selected?{title:selected.title,category:categoryName(selected.category),note:selected.note,position:{x:selected.x,y:selected.y}}:null,
+      observations:observations.slice(-100).map(o=>({title:o.title,category:categoryName(o.category),note:o.note,created:o.created,position:{x:o.x,y:o.y}})),
+      wikiObjects:wikiObjects.slice(0,100).map(o=>({title:o.title||o.name,category:o.category,description:o.description,position:{x:o.x,y:o.y}})),
+      dataNotice:'Координаты x/y нормализованы относительно изображения карты. Пользовательские наблюдения не являются официальными подтверждениями.'
+    };
+    const pending=addMessage('assistant','Анализирую данные карты…');
+    $('send-message').disabled=true;
+    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);
+    try{
+      const response=await fetch(api+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,context,history:history.slice(-8)}),signal:controller.signal});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||`Ошибка сервера ${response.status}`);
+      pending.querySelector('p').textContent=data.reply||'Не удалось получить ответ.';
+      history.push({role:'user',content:text},{role:'assistant',content:data.reply||''});
+      if(history.length>12)history=history.slice(-12);
+    }catch(err){
+      pending.querySelector('p').textContent=err.name==='AbortError'?'Сервер не ответил за 30 секунд. Попробуй ещё раз.':'Не удалось связаться с STALZONE AI: '+err.message;
+    }finally{clearTimeout(timeout);$('send-message').disabled=false;$('chat-messages').scrollTop=$('chat-messages').scrollHeight;}
+  }
+  async function checkAIStatus(){
+    const status=document.querySelector('.online');const api=window.STALZONE_CONFIG?.apiBase?.replace(/\/$/,'');
+    if(!status)return;
+    if(!api){status.innerHTML='<i></i> ИИ НЕ ПОДКЛЮЧЁН';status.classList.add('offline');return;}
+    try{const r=await fetch(api+'/api/health',{method:'GET',cache:'no-store'});const d=await r.json();status.innerHTML='<i></i> '+(r.ok&&d.configured?'ИИ СЕРВЕР ГОТОВ':'СЕРВЕР НЕ НАСТРОЕН');status.classList.toggle('offline',!(r.ok&&d.configured));}
+    catch{status.innerHTML='<i></i> НЕТ СВЯЗИ С ИИ';status.classList.add('offline');}
+  }
+  checkAIStatus();
   $('chat-form').onsubmit=e=>{e.preventDefault();const text=$('chat-input').value.trim();if(!text)return;$('chat-input').value='';addMessage('user',text);sendChat(text);};
   if(wikiObjects.length)$('wiki-data-status').textContent='Загружено объектов: '+wikiObjects.length+'. Данные сохранены в этом браузере.';
   render();
