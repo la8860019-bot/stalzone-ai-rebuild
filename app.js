@@ -4,6 +4,10 @@
   const STORAGE = 'stalzone-map-observations-v1';
   let observations = safeLoad(), scale = 1, x = 0, y = 0, drag = null, pendingPoint = null, selectedId = null, routeIds = [], addingObservation = false, customMapUrl = null;
   let history = [];
+  let wikiObjects = safeWikiLoad();
+  const wikiLayerState = {stash:true,event:true,mutant:true,camp:true,wikiAnomaly:true,shelter:true,contamination:true};
+  const WIKI_STORAGE='stalzone-wiki-map-objects-v1';
+  function safeWikiLoad(){try{const v=JSON.parse(localStorage.getItem(WIKI_STORAGE)||'[]');return Array.isArray(v)?v:[];}catch{return [];}}
   const layerState = {artifact:true, anomaly:true, location:true, other:true};
   function safeLoad(){ try { const v=JSON.parse(localStorage.getItem(STORAGE)||'[]'); return Array.isArray(v)?v:[]; } catch { return []; } }
   function persist(){ localStorage.setItem(STORAGE, JSON.stringify(observations)); render(); }
@@ -76,6 +80,12 @@
   }
   function render(){
     markersEl.innerHTML='';const q=$('search-observations').value.toLowerCase();
+    wikiObjects.forEach(o=>{
+      if(!wikiLayerState[o.category])return;
+      const el=document.createElement('button');el.className='wiki-marker wiki-'+o.category;el.style.left=(o.x*100)+'%';el.style.top=(o.y*100)+'%';el.title=o.title;el.setAttribute('aria-label',o.title);
+      el.onclick=e=>{e.stopPropagation();$('coord-readout').textContent=o.title+(o.description?' — '+o.description:'');};
+      markersEl.append(el);
+    });
     observations.forEach(o=>{
       if(!layerState[o.category])return;
       if(q&&!`${o.title} ${o.note} ${o.category}`.toLowerCase().includes(q))return;
@@ -113,7 +123,7 @@
   $('delete-selected').onclick=()=>{if(selectedId)removeObservation(selectedId);};
   $('clear-observations').onclick=()=>{if(!observations.length)return;if(!confirm('Удалить все наблюдения и метки? Это действие нельзя отменить.'))return;observations=[];selectedId=null;routeIds=[];persist();};
   document.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&selectedId&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!$('observation-dialog').open){e.preventDefault();removeObservation(selectedId);}});
-  $('export-data').onclick=()=>{const blob=new Blob([JSON.stringify({region:'Северная Зона',exportedAt:new Date().toISOString(),observations},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stalzone-observations.json';a.click();URL.revokeObjectURL(a.href);};
+  $('export-data').onclick=()=>{const blob=new Blob([JSON.stringify({region:'Северная Зона',exportedAt:new Date().toISOString(),observations,wikiObjects},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stalzone-observations.json';a.click();URL.revokeObjectURL(a.href);};
   function showPanel(which){
     $('assistant-tab').hidden=which!=='assistant';
     $('data-tab').hidden=which!=='data';
@@ -123,6 +133,30 @@
   document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='map-view'){showPanel('assistant');$('map-view').scrollIntoView({behavior:'smooth',block:'start'});}else showPanel(b.dataset.tab);});
   $('toggle-ai').onclick=()=>{showPanel('assistant');$('chat-input').focus();};
   $('collapse-ai').onclick=()=>{const p=document.querySelector('.side-panel');p.classList.toggle('collapsed');$('collapse-ai').textContent=p.classList.contains('collapsed')?'+':'−';};
+  document.querySelectorAll('[data-wiki-layer]').forEach(c=>c.onchange=()=>{wikiLayerState[c.dataset.wikiLayer]=c.checked;render();});
+  $('import-wiki-data').onclick=()=>$('wiki-data-file').click();
+  $('wiki-data-file').addEventListener('change',async e=>{
+    const file=e.target.files?.[0];if(!file)return;
+    try{
+      const raw=JSON.parse(await file.text());
+      const rows=Array.isArray(raw)?raw:(Array.isArray(raw.features)?raw.features:null);
+      if(!rows)throw new Error('Ожидается массив объектов или GeoJSON FeatureCollection.');
+      const aliases={stash:'stash',safe:'stash',cache:'stash',event:'event',mutant:'mutant',lair:'mutant',camp:'camp',outpost:'camp',anomaly:'wikiAnomaly',wikiAnomaly:'wikiAnomaly',shelter:'shelter',contamination:'contamination',buried:'contamination'};
+      const clean=[];
+      rows.forEach((entry,i)=>{
+        const p=entry.properties||entry;
+        const rawCat=p.category||p.type||p.layer;
+        const cat=aliases[String(rawCat||'').toLowerCase()]||aliases[rawCat];
+        const x=Number(p.x??p.normalizedX),y=Number(p.y??p.normalizedY);
+        if(!cat||!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>1||y<0||y>1)return;
+        clean.push({id:String(p.id??i),category:cat,x,y,title:String(p.title||p.name||'Объект карты'),description:String(p.description||p.note||'')});
+      });
+      if(!clean.length)throw new Error('Не найдены объекты с категорией и нормализованными координатами x/y от 0 до 1. Координаты не были преобразованы автоматически, чтобы не поставить метки неверно.');
+      wikiObjects=clean;localStorage.setItem(WIKI_STORAGE,JSON.stringify(wikiObjects));render();
+      $('wiki-data-status').textContent='Загружено объектов: '+clean.length+'. Данные сохранены в этом браузере.';
+    }catch(err){alert('Не удалось импортировать карту: '+err.message);}
+    e.target.value='';
+  });
   $('layer-all').onchange=e=>{Object.keys(layerState).forEach(k=>layerState[k]=e.target.checked);document.querySelectorAll('[data-layer]').forEach(c=>c.checked=e.target.checked);render();};
   document.querySelectorAll('[data-layer]').forEach(c=>c.onchange=()=>{layerState[c.dataset.layer]=c.checked;$('layer-all').checked=Object.values(layerState).every(Boolean);render();});
   $('reset-map').onclick=async()=>{try{const db=await mapDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).delete('custom-map');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();if(customMapUrl){URL.revokeObjectURL(customMapUrl);customMapUrl=null;}img.src='./north-zone.webp';$('mini-map-image').src='./north-zone.webp';$('map-title').textContent='Северная Зона';}catch(err){alert('Не удалось вернуть исходную карту.');}};
@@ -130,5 +164,6 @@
   function addMessage(role,text,meta=''){const row=document.createElement('div');row.className='message '+role;const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=role==='assistant'?'✦':'Я';const bubble=document.createElement('div');bubble.className='bubble';const label=document.createElement('b');label.textContent=role==='assistant'?'STALZONE AI':'ТЫ';const p=document.createElement('p');p.textContent=text;bubble.append(label,p);if(meta){const sm=document.createElement('small');sm.textContent=meta;bubble.append(sm);}row.append(avatar,bubble);$('chat-messages').append(row);$('chat-messages').scrollTop=$('chat-messages').scrollHeight;return row;}
   async function sendChat(text){const api=window.STALZONE_CONFIG?.apiBase?.replace(/\/$/,'');if(!api){addMessage('assistant','ИИ ещё не подключён к серверу. Сначала нужно развернуть backend/worker.js в Cloudflare и указать его адрес в config.js. Ключ API в браузер добавлять нельзя.','Ожидает настройки API');return;}const selected=observations.find(o=>o.id===selectedId);const context={region:'Северная Зона',selectedPoint:selected?{title:selected.title,category:categoryName(selected.category),note:selected.note,position:{x:selected.x,y:selected.y}}:null,observations:observations.map(o=>({title:o.title,category:categoryName(o.category),note:o.note,created:o.created,position:{x:o.x,y:o.y}}))};const pending=addMessage('assistant','Анализирую данные карты…');$('send-message').disabled=true;try{const response=await fetch(api+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,context,history:history.slice(-8)})});const data=await response.json();if(!response.ok)throw new Error(data.error||`Ошибка сервера ${response.status}`);pending.querySelector('p').textContent=data.reply||'Не удалось получить ответ.';history.push({role:'user',content:text},{role:'assistant',content:data.reply||''});}catch(err){pending.querySelector('p').textContent='Не удалось связаться с STALZONE AI: '+err.message;}finally{$('send-message').disabled=false;$('chat-messages').scrollTop=$('chat-messages').scrollHeight;}}
   $('chat-form').onsubmit=e=>{e.preventDefault();const text=$('chat-input').value.trim();if(!text)return;$('chat-input').value='';addMessage('user',text);sendChat(text);};
+  if(wikiObjects.length)$('wiki-data-status').textContent='Загружено объектов: '+wikiObjects.length+'. Данные сохранены в этом браузере.';
   render();
 })();
