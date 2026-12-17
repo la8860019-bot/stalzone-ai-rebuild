@@ -1,0 +1,9 @@
+name = "stalzone-ai"
+main = "worker.js"
+compatibility_date = "2026-12-17"
+
+[vars]
+AI_MODEL = "gpt-4o-mini"
+# Set these in Cloudflare dashboard or with wrangler secret/vars:
+# AI_API_URL = "https://api.openai.com/v1/chat/completions"
+# ALLOWED_ORIGIN = "https://YOUR-USERNAME.github.io"
