@@ -3,7 +3,8 @@
   const stage = $('map-stage'), world = $('map-world'), img = $('zone-map'), markersEl = $('markers');
   const STORAGE = 'stalzone-map-observations-v1';
   let observations = safeLoad(), scale = 1, x = 0, y = 0, drag = null, pendingPoint = null, selectedId = null, routeIds = [], addingObservation = false, customMapUrl = null;
-  let history = [];\n  const layerState = {artifact:true, anomaly:true, location:true, other:true};
+  let history = [];
+  const layerState = {artifact:true, anomaly:true, location:true, other:true};
   function safeLoad(){ try { const v=JSON.parse(localStorage.getItem(STORAGE)||'[]'); return Array.isArray(v)?v:[]; } catch { return []; } }
   function persist(){ localStorage.setItem(STORAGE, JSON.stringify(observations)); render(); }
   function clampPosition(){
