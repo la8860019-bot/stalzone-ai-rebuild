@@ -139,3 +139,6 @@ button{color:inherit}
 .wiki-object-card>b{display:block;margin-top:8px;font-size:14px;color:#e5efdc}
 .wiki-object-card>p{margin:8px 0 0;color:#aab7a2;font-size:11px;line-height:1.5}
 .wiki-object-card>button{position:absolute;right:8px;top:7px;border:0;background:transparent;color:#cbd6c3;font-size:22px;cursor:pointer}
+
+/* AI connection status */
+.online.offline{color:#d39a72}.online.offline i{background:#b56e4d;box-shadow:0 0 8px #b56e4d}
