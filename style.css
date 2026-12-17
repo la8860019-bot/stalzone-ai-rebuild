@@ -130,3 +130,12 @@ button{color:inherit}
 .wiki-shelter{background:#aeb8ad;box-shadow:0 0 0 3px #aeb8ad35,0 0 10px #aeb8ad}
 .wiki-contamination{background:#d56d5e;box-shadow:0 0 0 3px #d56d5e35,0 0 10px #d56d5e}
 @media(max-width:640px){.wiki-layer-list{grid-template-columns:1fr 1fr;gap:0 10px}.wiki-layer-list .layer-row{min-height:32px}.wiki-import .side-hint{display:block}}
+
+/* WIKI source and object details */
+.wiki-source-link{display:block;text-align:center;text-decoration:none;margin-bottom:8px;padding:11px 8px}
+.wiki-search{width:100%;margin-top:8px}
+.wiki-object-card{position:absolute;z-index:20;right:16px;top:16px;width:min(300px,calc(100% - 32px));padding:15px 38px 14px 15px;border:1px solid #718b4f;border-radius:5px;background:#111a10f2;box-shadow:0 12px 35px #0009;backdrop-filter:blur(8px)}
+.wiki-object-card[hidden]{display:none}
+.wiki-object-card>b{display:block;margin-top:8px;font-size:14px;color:#e5efdc}
+.wiki-object-card>p{margin:8px 0 0;color:#aab7a2;font-size:11px;line-height:1.5}
+.wiki-object-card>button{position:absolute;right:8px;top:7px;border:0;background:transparent;color:#cbd6c3;font-size:22px;cursor:pointer}
