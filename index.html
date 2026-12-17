@@ -20,7 +20,7 @@
       </div>
       <div class="map-stage" id="map-stage">
         <div class="map-world" id="map-world"><img id="zone-map" src="./north-zone.webp" alt="Карта Северной Зоны"><svg id="route-layer" class="route-layer"></svg><div id="markers" class="markers"></div></div>
-        <div class="map-empty" id="map-empty" hidden>Не удалось загрузить карту. Проверьте файл assets/north-zone.webp.</div>
+        <div class="map-empty" id="map-empty" hidden>Не удалось загрузить карту. Проверьте файл north-zone.webp.</div>
         <div class="map-hud"><span><i class="hud-dot"></i> LIVE MAP DATA</span><span id="zoom-value">100%</span></div>
         <div class="map-legend"><b>УСЛОВНЫЕ ОБОЗНАЧЕНИЯ</b><span><i class="legend-dot observed"></i> Наблюдение игрока</span><span><i class="legend-dot selected"></i> Выбранная точка</span></div>
       </div>
@@ -46,6 +46,6 @@
   </main>
   <footer class="app-footer"><span>STALZONE MAP / COMMUNITY PROJECT</span><span>ДАННЫЕ НЕ ЯВЛЯЮТСЯ ОФИЦИАЛЬНОЙ ИНФОРМАЦИЕЙ ИГРЫ</span></footer>
 </div>
-<dialog id="observation-dialog" class="modal"><form method="dialog" id="observation-form"><div class="modal-head"><div><div class="eyebrow">НОВОЕ СООБЩЕНИЕ</div><h2>Добавить наблюдение</h2></div><button class="close-modal" value="cancel" aria-label="Закрыть">×</button></div><p class="muted">Сначала выбери место на карте, затем заполни данные.</p><label>Что обнаружено<input id="obs-title" maxlength="80" required placeholder="Например: найден артефакт"></label><label>Категория<select id="obs-category"><option value="artifact">Артефакт</option><option value="anomaly">Аномалия</option><option value="location">Место / ориентир</option><option value="other">Другое</option></select></label><label>Подробности<textarea id="obs-note" maxlength="500" rows="3" placeholder="Что именно увидел, условия, время…"></textarea></label><div class="picked-coord" id="picked-coord">Точка на карте не выбрана</div><button type="submit" class="accent-button full-button">Сохранить наблюдение</button></form></dialog>
+<dialog id="observation-dialog" class="modal"><form method="dialog" id="observation-form"><div class="modal-head"><div><div class="eyebrow">НОВОЕ СООБЩЕНИЕ</div><h2>Добавить наблюдение</h2></div><button type="button" class="close-modal" id="close-observation" aria-label="Закрыть">×</button></div><p class="muted">Сначала выбери место на карте, затем заполни данные.</p><label>Что обнаружено<input id="obs-title" maxlength="80" required placeholder="Например: найден артефакт"></label><label>Категория<select id="obs-category"><option value="artifact">Артефакт</option><option value="anomaly">Аномалия</option><option value="location">Место / ориентир</option><option value="other">Другое</option></select></label><label>Подробности<textarea id="obs-note" maxlength="500" rows="3" placeholder="Что именно увидел, условия, время…"></textarea></label><div class="picked-coord" id="picked-coord">Точка на карте не выбрана</div><button type="submit" class="accent-button full-button">Сохранить наблюдение</button></form></dialog>
 <script src="config.js"></script><script src="app.js"></script>
 </body></html>
