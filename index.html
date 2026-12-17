@@ -24,7 +24,7 @@
         <div class="map-hud"><span><i class="hud-dot"></i> LIVE MAP DATA</span><span id="zoom-value">100%</span></div>
         <div class="map-legend"><b>УСЛОВНЫЕ ОБОЗНАЧЕНИЯ</b><span><i class="legend-dot observed"></i> Наблюдение игрока</span><span><i class="legend-dot selected"></i> Выбранная точка</span></div>
       </div>
-      <div class="map-footer"><span id="coord-readout">Координаты: —</span><span><b id="observation-count">0</b> наблюдений сообщества</span><button id="add-observation" class="accent-button">＋ Добавить наблюдение</button></div>
+      <div class="map-footer"><span id="coord-readout">Координаты: —</span><span><b id="observation-count">0</b> наблюдений сообщества</span><button id="delete-selected" class="small-button danger-button" disabled>Удалить выбранную метку</button><button id="add-observation" class="accent-button">＋ Добавить наблюдение</button></div>
     </section>
     <aside class="side-panel">
       <div class="tabs"><button class="tab active" data-tab="assistant">✦ ИИ-ПОМОЩНИК</button><button class="tab" data-tab="data">ДАННЫЕ</button></div>
@@ -37,7 +37,7 @@
         <div class="ai-disclaimer">ИИ может ошибаться. Не воспринимай неподтверждённые сведения как гарантированный спавн или точный прогноз.</div>
       </section>
       <section id="data-tab" class="tab-content data-content" hidden>
-        <div class="data-head"><div><div class="eyebrow">COMMUNITY INTEL</div><h2>Наблюдения</h2></div><button id="export-data" class="small-button">Экспорт</button></div>
+        <div class="data-head"><div><div class="eyebrow">COMMUNITY INTEL</div><h2>Наблюдения</h2></div><div class="data-actions"><button id="clear-observations" class="small-button danger-button" title="Удалить все наблюдения">Очистить</button><button id="export-data" class="small-button">Экспорт</button></div></div>
         <input id="search-observations" class="search-input" placeholder="Поиск по наблюдениям…">
         <div id="observation-list" class="observation-list"><div class="empty-state">Пока нет наблюдений. Добавь первое на карте.</div></div>
         <div class="data-note">Данные локальные на этом устройстве. Импорт и синхронизация между игроками будут добавлены отдельно.</div>
